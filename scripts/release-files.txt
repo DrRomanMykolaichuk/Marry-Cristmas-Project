@@ -22,6 +22,10 @@ app/static/favicon.svg
 app/static/index.html
 app/static/merry-christmas-project.avif
 app/static/style.css
+day3/README.md
+day3/__init__.py
+day3/agent.py
+day3/server.py
 docs/decisions.md
 docs/instructor/START-HERE.md
 docs/instructor/evidence/s1.md
@@ -135,6 +139,7 @@ starters/research/PROMPTS.md
 starters/research/functions.py
 starters/research/schemas.py
 tests/test_day1_presentation.py
+tests/test_day3_agent.py
 tests/test_demo.py
 tests/test_demo_ui.cjs
 tests/test_diagnostics.py

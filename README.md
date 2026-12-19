@@ -39,6 +39,8 @@ Use **Run checks** in the Local diagnostics panel for a real reference verificat
 
 ### Instructor demonstration
 
+**[Day 3 in two VS Code terminals](day3/README.md)**. Start the generated Research CP4 server with `python -m day3.server` and an independent agent with `python -m day3.agent ollama` from the activated project environment. The guide covers Groq, a direct check without a model, and the return to CP0 after showing the finished system.
+
 Open http://127.0.0.1:8000/demo after local launch. See [S8 guide](docs/instructor/s8.md). Actual direct evidence can be captured without any model. Live model traces and rehearsal timing remain pending.
 
 ### Participant learning materials
