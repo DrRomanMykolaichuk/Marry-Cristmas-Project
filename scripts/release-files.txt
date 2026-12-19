@@ -170,6 +170,7 @@ web/day1-presentation.css
 web/day1-presentation.html
 web/day1-presentation.js
 web/day2-presentation.html
+web/day3-live.html
 web/day3-presentation.html
 web/day4-presentation.html
 web/day5-presentation.html
