@@ -35,7 +35,15 @@ def parse_call(call):
     return name, args
 
 
-async def run_chat(provider, prompt, with_tools):
+async def run_chat(provider, prompt, with_tools, *, client_factory=None, transport="stdio",
+                   observe=None):
+    """Run the same bounded agent with the web host or a separately started MCP server."""
+    connect = create_client if client_factory is None else client_factory
+
+    def notify(event, data):
+        if observe is not None:
+            observe(event, data)
+
     start = perf_counter()
     events, calls = [], []
     identifier = str(uuid4())
@@ -50,7 +58,7 @@ async def run_chat(provider, prompt, with_tools):
                 "with_tools": with_tools, "answer": answer, "error": error,
                 "evidence_status": status, "calls": calls,
                 "trace": {"id": identifier, "mode": "model_chat", "status": status,
-                          "transport": "stdio" if with_tools else "none",
+                          "transport": transport if with_tools else "none",
                           "elapsed_ms": round((perf_counter() - start) * 1000),
                           "events": events}}
 
@@ -62,13 +70,15 @@ async def run_chat(provider, prompt, with_tools):
             allowed = {}
             if with_tools:
                 async with asyncio.timeout(20):
-                    async with create_client() as client:
+                    async with connect() as client:
                         listed = await client.list_tools()
                         allowed = {t.name: t for t in listed.tools if t.name in ALLOWED}
+                notify("tools/list", list(allowed))
                 events.append("MCP tools/list: " + str(len(allowed)) + " permitted tools")
             definitions = [tool_definition(t) for t in allowed.values()]
             for round_index in range(MAX_ROUNDS):
                 events.append("Model request " + str(round_index + 1) + ": " + provider)
+                notify("model request", round_index + 1)
                 model, message = await providers.complete(provider, messages, definitions)
                 requested = message.get("tool_calls", [])
                 if requested is None:
@@ -110,6 +120,7 @@ async def run_chat(provider, prompt, with_tools):
                 for name, args, call_id in parsed:
                     record = {"name": name, "arguments": args, "status": "rejected"}
                     calls.append(record)
+                    notify("message.tool_calls", {"name": name, "arguments": args})
                     events.append("Model requested: " + name)
                     if name not in allowed:
                         record["error"] = "Unknown or prohibited tool."
@@ -117,8 +128,9 @@ async def run_chat(provider, prompt, with_tools):
                         record["error"] = "Arguments do not match the discovered schema."
                     else:
                         async with asyncio.timeout(20):
-                            async with create_client() as client:
+                            async with connect() as client:
                                 events.append("MCP tools/call: " + name)
+                                notify("tools/call", name)
                                 result = await client.call_tool(name, args)
                         if result.is_error:
                             record["status"] = "tool_error"
@@ -129,6 +141,7 @@ async def run_chat(provider, prompt, with_tools):
                         else:
                             record["status"] = "success"
                             record["result"] = result.structured_content
+                    notify(record["status"], record.get("result", record.get("error")))
                     events.append("Tool outcome: " + record["status"])
                     tool_message = {"role": "tool", "content": json.dumps(
                         record.get("result") if record["status"] == "success" else {"error": record.get("error")})}

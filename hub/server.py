@@ -120,7 +120,7 @@ class HubBoundary:
             self.inflight -= 1
 
 
-def create_app(token, public_host=None, minutes=120, port=PORT):
+def create_app(token, public_host=None, minutes=120, port=PORT, *, tool_server=None):
     validate_token(token)
     validate_public_host(public_host)
     if not 15 <= minutes <= 240:
@@ -132,7 +132,8 @@ def create_app(token, public_host=None, minutes=120, port=PORT):
         origins += ["https://" + public_host]
     security = TransportSecuritySettings(enable_dns_rebinding_protection=True,
                                          allowed_hosts=hosts, allowed_origins=origins)
-    app = mcp.streamable_http_app(streamable_http_path="/mcp", json_response=True,
+    server = mcp if tool_server is None else tool_server
+    app = server.streamable_http_app(streamable_http_path="/mcp", json_response=True,
                                  stateless_http=True, max_request_body_size=MAX_BODY,
                                  transport_security=security)
     return HubBoundary(app, token, hosts, origins, minutes)
