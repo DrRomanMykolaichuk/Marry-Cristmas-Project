@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From Magic to Mechanism · Day 3 · Research Data Analyst</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+:root{color-scheme:dark;--bg:#071521;--ink:#f3f8fc;--muted:#b6cad9;--sea:#79edd5;--gold:#ffcf8b;--rule:#355063;--panel:#102638;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:clamp(16px,1.55vw,28px)/1.45 system-ui,sans-serif}
+[hidden]{display:none!important}
+button,a{color:inherit;font:inherit;touch-action:manipulation}
+a{text-underline-offset:.25em}
+button{border:1px solid var(--rule);border-radius:.42em;background:transparent;cursor:pointer;padding:.5em .88em;font-weight:600}
+button:hover:not(:disabled),button[aria-pressed=true]{background:#153c46;border-color:var(--sea);color:var(--sea)}
+button:disabled{opacity:.42;cursor:default}
+:focus-visible{outline:.15em solid var(--gold);outline-offset:.14em}
+button.go{background:var(--sea);color:#062029;border-color:var(--sea)}
+h1,h2,p,figure{margin:0}
+h1,h2{line-height:1.06;font-weight:740;letter-spacing:-.045em;text-wrap:balance}
+h1{font-size:clamp(46px,6.55vw,128px)}
+h2{font-size:clamp(32px,3.8vw,84px)}
+em{font-style:normal;color:var(--sea)}
+code{font-family:var(--mono);color:var(--sea)}
+.shell{display:flex;flex-direction:column;max-width:2100px;width:91%;min-height:100vh;min-height:100svh;margin:auto}
+header,footer,.controls,.legend,.actions,.switch{display:flex;align-items:center;gap:.75em}
+header,footer{justify-content:space-between;font-size:.82em}
+header{padding:1.25em 0;border-bottom:1px solid var(--rule)}
+header strong{display:flex;align-items:center;gap:.8em}
+header b{color:var(--sea);font:700 .95em var(--mono);letter-spacing:.08em;border-right:1px solid var(--rule);padding-right:.8em}
+header a,footer span,.muted,figcaption,.note{color:var(--muted)}
+footer{border-top:1px solid var(--rule);padding:1em 0 1.25em}
+footer nav{display:flex;gap:.5em}
+footer nav button[aria-current=true]{color:var(--sea);border-color:var(--sea)}
+main{flex:1;display:grid;align-items:center}
+section{padding:2.2vw .8vw}
+.eyebrow{font:700 .79em/1.35 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--gold);margin-bottom:1.1em}
+.hero{display:grid;grid-template-columns:1.06fr .94fr;gap:4vw;align-items:center}
+.lead{max-width:28em;font-size:1.3em;line-height:1.32;margin-top:1em;text-wrap:pretty}
+figure{padding:1.1em 0 .5em}
+.legend{justify-content:flex-end;font-size:.83em;gap:1.3em}
+.legend i{display:inline-block;vertical-align:middle;border:2px solid var(--ink);width:.75em;height:.75em;border-radius:50%;margin-right:.45em}
+.legend span:last-child i{background:var(--ink)}
+svg{display:block;width:100%;height:auto}
+figcaption{font-size:.83em;text-align:center}
+.votes{display:grid;grid-template-columns:1fr 1fr;gap:.75em;margin:1.25em 0}
+.votes button{display:flex;align-items:center;text-align:left;gap:.8em;font-size:1.15em;padding:.74em .92em;background:var(--panel)}
+.votes code{color:inherit;margin-right:-.44em}
+.votes b{font:700 1em var(--mono);color:var(--gold)}
+.votes button.correct{border-color:var(--sea);background:#103e3c}
+.votes button.correct::after{content:"✓";margin-left:auto;color:var(--sea)}
+.prompt{color:var(--muted);margin-top:.75em}
+.actions{flex-wrap:wrap;font-size:.9em}
+.feedback{margin-top:1em;min-height:2.9em}
+.route{display:flex;align-items:center;justify-content:space-between;gap:1em}
+.switch{font-size:.86em}
+.path{display:grid;grid-template-columns:1fr .26fr 1.12fr .26fr 1.1fr .26fr 1.35fr;align-items:stretch;margin:1.6em 0 1.35em}
+.step{border-top:3px solid var(--sea);background:var(--panel);padding:1em .9em;line-height:1.35}
+.step span{color:var(--muted);font: .8em var(--mono)}
+.step h3{font-size:1.16em;margin:.4em 0}
+.step p{font-size:.93em;color:var(--muted)}
+.step:last-child{border-color:var(--gold)}
+.step:last-child h3{font:700 1.01em/1.6 var(--mono);letter-spacing:-.04em;color:var(--gold)}
+.arrow{align-self:center;text-align:center;font-size:1.6em;color:var(--sea)}
+.direct .step:first-child,.direct .arrow:nth-child(2){border-color:var(--rule);background:none;color:var(--muted)}
+.return{border-left:3px solid var(--gold);padding-left:1em;font-size:1.09em;line-height:1.4}
+.note{font-size:.9em;margin-top:1em}
+@media screen and (max-width:850px) and (orientation:portrait), screen and (max-width:710px){
+ .shell{width:90%}header,footer,.route{flex-wrap:wrap}header{gap:.55em}header strong{font-size:.97em}
+ section{padding:1.55em 0}.hero,.votes,.path{grid-template-columns:minmax(0,1fr)}.hero{gap:.65em}
+ h1{font-size:clamp(36px,10vw,68px)}h2{font-size:2em}.lead{font-size:1.12em}
+ .votes button{font-size:1em}.votes code{font-size:.97em}.path{margin:1.1em 0}.arrow{line-height:1.08;transform:rotate(90deg)}
+ .step{padding:.65em 1em}.step h3{margin:.15em 0}.route{align-items:flex-start}.controls{gap:.5em}
+ footer nav{width:100%}footer .hint{display:none}footer{justify-content:center}
+}
+@media screen and (max-height:610px) and (min-width:851px){body{font-size:15px}section{padding:1em 0}header,footer{padding:.7em 0}.hero svg{max-height:55vh}h1{font-size:5.7vw}h2{font-size:3.35vw}}
+@media print{
+ @page{size:13.333in 7.5in;margin:0}
+ html,body{background:var(--bg);print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .shell,main{display:block;width:100%}header,footer,.actions,.switch{display:none}
+ main section,main section[hidden]{display:flex!important;flex-direction:column;justify-content:center;break-after:page;width:100%;height:7.48in;padding:5vw}
+ main section.hero,main section.hero[hidden]{display:grid!important}
+ section:last-child{break-after:auto}body{font-size:20px}h1{font-size:74px}h2{font-size:45px}.hero svg{max-height:390px}.feedback{visibility:hidden}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+<header><strong><b>DAY 03</b> Research Data Analyst</strong><a href="index.html#day3">Learning portal</a></header>
+<main>
+<section id="opening" class="hero" aria-labelledby="title">
+<div><p class="eyebrow">MCP workshop &nbsp; / &nbsp; Live in VS Code</p>
+<h1 id="title">From Magic<br>to <em>Mechanism</em></h1>
+<p class="lead">Which group gained more on average, and by how many score points?</p>
+<p class="prompt">What would convince you that the agent used these data?</p></div>
+<figure>
+<div class="legend"><span><i></i>Pre-test</span><span><i></i>Post-test</span></div>
+<svg viewBox="0 0 488 382" role="img" aria-labelledby="plot-title plot-desc">
+<title id="plot-title">Paired scores by group</title>
+<desc id="plot-desc">A scores change from 45 to 68, 52 to 75, 48 to 70, 60 to 81 and 55 to 76. B scores change from 47 to 55, 53 to 59, 50 to 62, 58 to 65 and 52 to 58.</desc>
+<g fill="#b6cad9" font-size="16" text-anchor="middle">
+<text x="90" y="35">40</text><text x="174" y="35">50</text><text x="258" y="35">60</text><text x="342" y="35">70</text><text x="426" y="35">80</text>
+</g>
+<path stroke="#345063" stroke-dasharray="4 5" d="M90 46V355M174 46V355M258 46V355M342 46V355M426 46V355"/>
+<path stroke="#345063" d="M10 199H470"/>
+<g font-size="32" font-weight="700"><text x="24" y="131" fill="#79edd5">A</text><text x="24" y="295" fill="#ffcf8b">B</text></g>
+<!-- Paired synthetic scores from Research CP0, one row per record. -->
+<g stroke="#79edd5" stroke-width="3" fill="#79edd5"><path d="M132 65H325.2"/><circle cx="132" cy="65" r="6" fill="#071521"/><circle cx="325.2" cy="65" r="6"/></g>
+<g stroke="#79edd5" stroke-width="3" fill="#79edd5"><path d="M190.8 93H384"/><circle cx="190.8" cy="93" r="6" fill="#071521"/><circle cx="384" cy="93" r="6"/></g>
+<g stroke="#79edd5" stroke-width="3" fill="#79edd5"><path d="M157.2 121H342"/><circle cx="157.2" cy="121" r="6" fill="#071521"/><circle cx="342" cy="121" r="6"/></g>
+<g stroke="#79edd5" stroke-width="3" fill="#79edd5"><path d="M258 149H434.4"/><circle cx="258" cy="149" r="6" fill="#071521"/><circle cx="434.4" cy="149" r="6"/></g>
+<g stroke="#79edd5" stroke-width="3" fill="#79edd5"><path d="M216 177H392.4"/><circle cx="216" cy="177" r="6" fill="#071521"/><circle cx="392.4" cy="177" r="6"/></g>
+<g stroke="#ffcf8b" stroke-width="3" fill="#ffcf8b"><path d="M148.8 229H216"/><circle cx="148.8" cy="229" r="6" fill="#071521"/><circle cx="216" cy="229" r="6"/></g>
+<g stroke="#ffcf8b" stroke-width="3" fill="#ffcf8b"><path d="M199.2 257H249.6"/><circle cx="199.2" cy="257" r="6" fill="#071521"/><circle cx="249.6" cy="257" r="6"/></g>
+<g stroke="#ffcf8b" stroke-width="3" fill="#ffcf8b"><path d="M174 285H274.8"/><circle cx="174" cy="285" r="6" fill="#071521"/><circle cx="274.8" cy="285" r="6"/></g>
+<g stroke="#ffcf8b" stroke-width="3" fill="#ffcf8b"><path d="M241.2 313H300"/><circle cx="241.2" cy="313" r="6" fill="#071521"/><circle cx="300" cy="313" r="6"/></g>
+<g stroke="#ffcf8b" stroke-width="3" fill="#ffcf8b"><path d="M190.8 341H241.2"/><circle cx="190.8" cy="341" r="6" fill="#071521"/><circle cx="241.2" cy="341" r="6"/></g>
+</svg>
+<figcaption>10 synthetic records · Scores in points</figcaption>
+</figure>
+</section>
+<section id="poll" aria-labelledby="vote-title">
+<p class="eyebrow">Vote &nbsp; / &nbsp; Direct MCP check</p>
+<h2 id="vote-title">Which part of the code subtracts the two mean gains?</h2>
+<p class="prompt">Pick one answer privately. Send your letter in the meeting chat on cue.</p>
+<div class="votes" role="group" aria-label="Your local choice">
+<button data-choice="A" aria-pressed="false"><b>A</b> The language model</button>
+<button data-choice="B" aria-pressed="false"><b>B</b> The agent’s MCP client</button>
+<button data-choice="C" aria-pressed="false"><b>C</b> The server’s tool wrapper</button>
+<button data-choice="D" aria-pressed="false"><b>D</b> <code>compare_groups</code> in Python</button>
+</div>
+<div class="actions"><button id="reveal" aria-expanded="false" aria-controls="feedback">Reveal answer</button><button id="reset">Reset</button><span class="muted" id="choice">Selections stay on this device.</span></div>
+<p class="feedback" id="feedback" aria-live="polite"></p>
+</section>
+<section id="trace" aria-labelledby="trace-title">
+<p class="eyebrow">Follow the evidence &nbsp; / &nbsp; CP4</p>
+<div class="route"><h2 id="trace-title">Where does 14.2 come from?</h2>
+<div class="switch" role="group" aria-label="Example request path">
+<button id="model" aria-pressed="true">With model</button><button id="direct" aria-pressed="false">Direct · d</button>
+</div></div>
+<div class="path" id="path">
+<div class="step"><span id="modelLabel">Model</span><h3 id="modelTitle">Proposes</h3><p id="modelText">Requests a tool and supplies arguments.</p></div>
+<div class="arrow" aria-hidden="true">→</div>
+<div class="step"><span>Agent · T2</span><h3>MCP client</h3><p id="agentText">Lists tools, checks the request and sends it.</p></div>
+<div class="arrow" aria-hidden="true">→</div>
+<div class="step"><span>Server · T1</span><h3>CP4 wrapper</h3><p>Passes A and B to the registered Python function.</p></div>
+<div class="arrow" aria-hidden="true">→</div>
+<div class="step"><span>functions.py</span><h3>compare_groups</h3><p>Reads the CSV and computes the difference.</p></div>
+</div>
+<p class="return"><strong>22.0 − 7.8 = 14.2 score points.</strong> <span id="returnText">The result goes back through the server and agent to the model for its answer.</span></p>
+<p class="note" id="evidence">Example after discovery. Match <code>message.tool_calls</code> to <code>tools/call</code> and the server result. A model can choose another route.</p>
+</section>
+</main>
+<footer>
+<nav aria-label="Slides"><button data-slide="0">1 · Intro</button><button data-slide="1">2 · Vote</button><button data-slide="2">3 · Trace</button></nav>
+<span class="hint" id="status" aria-live="polite">Use ← → to navigate</span>
+<div class="controls"><button id="full">Full screen</button><button id="prev">Back</button><button class="go" id="next">Next →</button></div>
+</footer>
+</div>
+<script>
+const byId = id => document.getElementById(id);
+const slides = [...document.querySelectorAll('main section')];
+const nav = [...document.querySelectorAll('[data-slide]')];
+let page = 0;
+function show(index) {
+  page = Math.max(0, Math.min(index, slides.length - 1));
+  slides.forEach((slide, i) => { slide.hidden = i !== page; });
+  nav.forEach((button, i) => button.setAttribute('aria-current', String(i === page)));
+  byId('prev').disabled = page === 0;
+  byId('next').disabled = page === slides.length - 1;
+  byId('status').textContent = (page + 1) + ' / 3  ·  ← →';
+  window.scrollTo(0, 0);
+}
+nav.forEach((button, i) => button.onclick = () => show(i));
+byId('prev').onclick = () => show(page - 1);
+byId('next').onclick = () => show(page + 1);
+document.addEventListener('keydown', event => {
+  if (event.ctrlKey || event.altKey || event.metaKey) return;
+  const keys = {ArrowLeft:page-1, ArrowRight:page+1, Home:0, End:2, '1':0, '2':1, '3':2};
+  if (Object.hasOwn(keys, event.key)) { event.preventDefault(); show(keys[event.key]); }
+});
+byId('full').hidden = !document.fullscreenEnabled;
+byId('full').onclick = async () => {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  } catch { byId('full').textContent = 'Use F11'; }
+};
+document.addEventListener('fullscreenchange', () => {
+  byId('full').textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen';
+});
+const choices = [...document.querySelectorAll('[data-choice]')];
+function answer(open) {
+  byId('reveal').setAttribute('aria-expanded', String(open));
+  byId('reveal').textContent = open ? 'Hide answer' : 'Reveal answer';
+  choices[3].classList.toggle('correct', open);
+  byId('feedback').textContent = open ? 'D. In functions.py, compare_groups subtracts the second mean gain from the first. The CP4 wrapper calls that function.' : '';
+}
+function pick(letter) {
+  choices.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.choice === letter)));
+  byId('choice').textContent = letter ? 'Your choice: ' + letter + ' · local only' : 'Selections stay on this device.';
+}
+choices.forEach(button => button.onclick = () => pick(button.dataset.choice));
+byId('reveal').onclick = () => answer(byId('reveal').getAttribute('aria-expanded') !== 'true');
+byId('reset').onclick = () => { pick(''); answer(false); };
+function trace(direct) {
+  byId('path').classList.toggle('direct', direct);
+  byId('direct').setAttribute('aria-pressed', String(direct));
+  byId('model').setAttribute('aria-pressed', String(!direct));
+  document.querySelector('.arrow').textContent = direct ? '' : '→';
+  byId('modelTitle').textContent = direct ? 'Bypassed' : 'Proposes';
+  byId('modelText').textContent = direct ? 'No model request or generated answer.' : 'Requests a tool and supplies arguments.';
+  byId('agentText').textContent = direct ? 'Lists tools and sends the fixed A, B request.' : 'Lists tools, checks the request and sends it.';
+  byId('returnText').textContent = direct ? 'The server returns the fields to the agent, which prints them in T2.' : 'The result goes back through the server and agent to the model for its answer.';
+  byId('evidence').textContent = direct ? 'Look for tools/call and [CP4] in T1, then [result] in T2. What would change if we switched A and B?' : 'Example after discovery. Match message.tool_calls to tools/call and the server result. A model can choose another route.';
+}
+byId('direct').onclick = () => trace(true);
+byId('model').onclick = () => trace(false);
+show(0);
+</script>
+</body>
+</html>

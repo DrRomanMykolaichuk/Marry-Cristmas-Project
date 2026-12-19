@@ -39,3 +39,7 @@ advanced.html provides the full parallel technical path (180 minutes total on ea
 
 ## rc.6 layout checks
 Typography scales with the actual slide container rather than the viewport; content can expand rather than overlap. The browser journey checks all 33 slides at 1920×1080, 1366×768, 1280×720, 1024×600 and 390×844, captures screenshots and verifies 16:9 PDF page count. Human BBB viewing remains a separate physical check.
+
+## Day 3 live opening
+
+Open `day3-live.html` from Day 3 for the 60-minute Research Data Analyst option. The existing 90-minute route remains available. Use 1–3 or the arrow keys to navigate. The plot uses the original ten paired Research scores. For the poll, collect letters in the meeting chat before revealing the answer. Choices are local, with no storage or transmission. Switch between the example model request and the direct check to compare the evidence. These are explanatory slides. Run the actual demonstration in VS Code.
