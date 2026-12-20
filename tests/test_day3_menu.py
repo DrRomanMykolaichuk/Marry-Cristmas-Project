@@ -143,6 +143,17 @@ def test_no_automatic_correction_of_inverted_call(monkeypatch, capsys):
     out = capsys.readouterr().out
     assert "CP4 order: A - B" in out and "CHECK FAILED" in out
     assert "DIRECT MCP" not in out
+    assert "Answer:" not in out
+
+
+def test_no_invented_scores_after_error(monkeypatch, capsys):
+    async def rejected(*args):
+        return {"error": None, "answer": "Invented gain: 99.1", "evidence_status": "tool_errors",
+                "calls": [{"status": "tool_error"}]}
+    monkeypatch.setattr(agent, "request", rejected)
+    assert not asyncio.run(agent.ask("ollama", "Compare these groups"))
+    out = capsys.readouterr().out
+    assert "Model text withheld" in out and "99.1" not in out
 
 
 def test_live_check_refuses_wrong_model(monkeypatch, capsys):

@@ -157,6 +157,7 @@ def test_text_only_is_not_mcp_evidence(live, monkeypatch, capsys):
     assert not asyncio.run(agent.ask("ollama", agent.QUESTION))
     out = capsys.readouterr().out
     assert "NO SUCCESSFUL MCP CALL" in out and "[tools/call]" not in out
+    assert "14.2 points" not in out
 
 
 def test_explicit_cloud_consent(monkeypatch):

@@ -96,13 +96,16 @@ async def ask(provider, prompt, with_tools=True, *, rehearsal=False):
         if report["evidence_status"] == "connection_error":
             print(RECOVERY)
         return False
-    print("Answer:", report["answer"])
     if not with_tools:
+        print("Answer:", report["answer"])
         print("Baseline only. No MCP access.")
         return not report["catalogue"] and mismatch("0", report) is None
     if report["evidence_status"] != "tool_backed":
-        print("NO SUCCESSFUL MCP CALL. This answer has no tool evidence.")
-        print("For comparisons, name the first group and the second group explicitly.")
+        print("NO SUCCESSFUL MCP CALL. Model text withheld. Inspect the proposal and error above.")
+        print("For comparisons, name the first and second groups explicitly or try 3 (A - B) or 4 (B - A).")
+        return False
+    if any(c["status"] != "success" for c in report["calls"]):
+        print("A request failed in this turn. Model text withheld. Review the trace and retry.")
         return False
     for call in report["calls"]:
         if call["status"] == "success" and call["name"] == "compare_groups":
@@ -122,12 +125,9 @@ async def ask(provider, prompt, with_tools=True, *, rehearsal=False):
         if reason:
             print("CHECK FAILED:", reason)
             return False
-        print("Preset call checked. Review the wording separately.")
-    else:
-        print("Free question. Check the actual request, group order and answer yourself.")
-        if any(c["status"] != "success" for c in report["calls"]):
-            print("A request failed in this turn. Review the trace before accepting any later result.")
-            return False
+    print("Answer:", report["answer"])
+    print("Preset call checked. Review the wording separately." if key else
+          "Free question. Check the actual request, group order and answer yourself.")
     return True
 
 
