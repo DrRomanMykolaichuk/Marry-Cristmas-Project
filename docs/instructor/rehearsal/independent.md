@@ -26,13 +26,13 @@ Target 40 minutes, acceptable 35–45 minutes; Advanced 180 minutes total includ
 
 | Minutes | Participant action | Expected check |
 |---|---|---|
-| 0–5 | Read the [five-slide visual guide](../../../web/day4-presentation.html); choose one case | One relevant idea and route |
-| 5–15 | Define user, question, permitted data and need | Clear purpose; no confidential data |
-| 15–25 | Name one tool; arguments, outputs, validation | Explicit read-only contract |
-| 25–35 | Predict valid result and invalid case independently | Expected, not falsely observed |
-| 35–40 | Review limitation and personal adaptation | One-page design ready for review |
+| 0–5 | Read the [five-slide visual guide](../../../web/day4-presentation.html). Choose one CP4 download. | Research, Literature or Planner |
+| 5–15 | Open START-HERE.md. Try the two VS Code tasks on a prepared machine. | A running original example |
+| 15–25 | Modify the synthetic data or logic. Update the tool description. | Personal server change |
+| 25–35 | Adapt the agent role, question and limit. Run the agent. | A selected tool and actual result |
+| 35–40 | Rehearse your Day 5 demonstration. | One question, one result and one limit |
 
-Optional Advanced: continue the same Day 2 folder (personal CP2 project) via the [180-minute Day 4 plan](../../../web/advanced.html#day4). Register a third tool, preserve both personal tools, independently predict and test, document and repeat in a clean copy, and save a private checkpoint. CP3/CP4 are separate recovery snapshots. Use optional [guided vibe coding](../../../web/vibe-coding.html) or manual editing. No AI account or model/remote connection is required. Stop live troubleshooting after five minutes.
+Optional Advanced: continue the same Day 2 folder (personal CP2 project) via the [180-minute Day 4 plan](../../../web/advanced.html#day4). Register a third tool, preserve both personal tools, independently predict and test, document and repeat in a clean copy, and save a private checkpoint. CP3/CP4 are separate recovery snapshots. Use optional [guided vibe coding](../../../web/vibe-coding.html) or manual editing. Use the CP4 agent and VS Code tasks with local Ollama. No cloud account is required. Stop live troubleshooting after five minutes.
 
 ## Suggested feedback phrases
 - “Your question is clear. What data would make the answer verifiable?”
@@ -41,6 +41,6 @@ Optional Advanced: continue the same Day 2 folder (personal CP2 project) via the
 - “The calculation is correct; what does it not prove?”
 - “Can you make the tool smaller without losing its academic purpose?”
 
-Final submission: 30 December 2026, exact time and channel pending. No compulsory presentation. Review privately using Pass / Revision required. No automatic grading from progress checkboxes.
+Final submission: 30 December 2026, exact time and channel pending. No compulsory presentation slides are required. Demonstrate the working project on Day 5. Review privately using Pass / Revision required. No automatic grading from progress checkboxes.
 
 Facilitation notes for the independent guides: [Day 2](day2-speaker-notes.md) and [Day 4](day4-speaker-notes.md). The first five minutes are included in each 40-minute mission, not additional work.

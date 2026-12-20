@@ -2,7 +2,7 @@
 
 Day 5 · English speaking / facilitation notes · 6 slides · 15 minutes
 
-[Open the deck](../../../web/day5-presentation.html). Begin at minute 10 after the initial review; keep the presentation within its assigned time. Timings are planned, not a physical rehearsal. Keep Essential independent of coding and accounts. Slide values are expected examples unless actual evidence is separately observed.
+[Open the review slides](../../../web/day5-presentation.html). These notes describe an optional 15-minute review. Use the main Day 5 schedule for project demonstrations. Select individual slides during the discussion as needed.
 
 ## Slide 01 — What have we learned about MCP?
 
@@ -83,10 +83,10 @@ Ask each learner to identify one task that their tool improves and one decision 
 
 **Timing:** 2 min · minutes 23–25.
 
-**Core message:** No compulsory presentation; Pass / Revision required.
+**Core message:** Demonstrate one working project. No additional slide deck is required.
 
 ### Speaking notes
-Recap what each track must submit. No public repo, paid service, model connection or remote deployment is required. Provide revision feedback on missing criteria. State the date but do not invent exact time or channel. Invite a personal next step: improve the design, add a bounded tool, or verify a prepared local implementation. Stop any approved remote forwarding after class and keep evidence private.
+Recap what each track must submit. Use the local model for the demonstration. No public repo, paid service or remote deployment is required. Provide revision feedback on missing criteria. State the date but do not invent exact time or channel. Invite a personal next step: improve the design, add a bounded tool, or verify a prepared local implementation. Stop any approved remote forwarding after class and keep evidence private.
 
 **Ask:** What is your next verifiable step?
 
@@ -95,7 +95,7 @@ Recap what each track must submit. No public repo, paid service, model connectio
 **Transition:** Continue to the verification activity and final review.
 
 ## S16 project clinic cue
-After the deck, review errors and evidence (25–40), demonstrate the reversed comparison in a disposable CP4 and restore the code without weakening tests (40–55), check a clean prepared copy (55–65), optional examples (65–75), private assessment (75–90). Expected 14.2 versus reversed −14.2; label observed PASS/FAIL only after actual execution. Keep Essential learners engaged with prediction and explanation.
+Use minutes 10–35 for personal demonstrations and 35–55 for discussion. Revisit any interrupted demonstration during minutes 55–75. Keep the final 15 minutes for review and private submission.
 
 ### Current S16 route reminder
 Days 2 and 4: Essential 40 minutes each (35–45 acceptable); Advanced 180 minutes total each, including Essential. Day 2: adapt two personal read-only tools from CP2 and save a private checkpoint (commit or reviewed ZIP). Day 4: continue the same Day 2 folder, add the third tool, test all three and save a private checkpoint. CP3/CP4 are separate recovery references; never overwrite the personal project.

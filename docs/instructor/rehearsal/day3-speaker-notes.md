@@ -30,3 +30,91 @@ Select **Question**. Invite A, B or C in the meeting chat. If participants use t
 | 4 | 6 | B | client.call_tool(name, args) sends the request. |
 | 5 | 7 | C | The label in .vscode/tasks.json controls the menu text. |
 | 6 | 9 | A | calculate_learning_gain takes one group and returns its mean gain. |
+
+## Printable recap
+
+The [eight-slide recap](../../../web/day3-presentation.html) is a separate 20-minute reference. Use it if the interactive deck is unavailable. In that alternative schedule allow ten minutes for opening the workspace, then minutes 10–30 for this recap. It replaces the corresponding opening walkthrough. Resume with slide 5 in the main guide. Keep the practical demonstration and assignment.
+
+## Slide 01 — Project root
+
+**Timing:** 2 min · minutes 10–12.
+
+**Ask:** Where are the working copies?
+
+**Listen for:** build/day3 after setup.
+
+**Transition:** Open the two folders.
+
+## Slide 02 — CP0 and CP4
+
+**Timing:** 3 min · minutes 12–15.
+
+**Ask:** Does the calculation change?
+
+**Listen for:** The functions match. Each folder has its own data.
+
+**Transition:** Open the CP4 server file.
+
+## Slide 03 — Server code
+
+**Timing:** 3 min · minutes 15–18.
+
+**Ask:** Where are tools registered?
+
+**Listen for:** The decorator in CP4/server.py.
+
+**Transition:** Find the code that requests the tool.
+
+## Slide 04 — Agent code
+
+**Timing:** 2 min · minutes 18–20.
+
+**Ask:** Which line sends the request?
+
+**Listen for:** The MCP client calls call_tool.
+
+**Transition:** Find how the program starts.
+
+## Slide 05 — Menu
+
+**Timing:** 3 min · minutes 20–23.
+
+**Ask:** What appears in Run Task?
+
+**Listen for:** The label comes from tasks.json.
+
+**Transition:** Locate the two actions.
+
+## Slide 06 — Two runs
+
+**Timing:** 2 min · minutes 23–25.
+
+**Ask:** What would we expect to see twice?
+
+**Listen for:** The same difference on unchanged data.
+
+**Transition:** Find the result fields.
+
+## Slide 07 — Results
+
+**Timing:** 2 min · minutes 25–27.
+
+**Ask:** What is the difference in score points?
+
+**Listen for:** 22 minus 7.8 gives 14.2.
+
+**Transition:** Return to questions about the files.
+
+## Slide 08 — Day 4 project
+
+**Timing:** 3 min · minutes 27–30.
+
+**Ask:** What will you adapt for Day 5?
+
+**Listen for:** A personal question, server change and a working agent.
+
+**Transition:** Return to the live files for the practical run.
+
+### Independent work and the Advanced option
+
+Allow Essential 40 minutes and Advanced 180 minutes total on each independent day, plus setup time. On Day 2, Advanced participants adapt two CP2 tools and save a private checkpoint. On Day 4 they continue in the same Day 2 folder, preserve their changes, add the third tool and save a second private checkpoint. CP3/CP4 are separate recovery references for that route. Copy the matching agent and task definitions into the personal project. For a new project extract one CP4 ZIP into a fresh folder. Both routes lead to a working server and agent for Day 5.
