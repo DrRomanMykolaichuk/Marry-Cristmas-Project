@@ -27,6 +27,7 @@ app/static/style.css
 day3/README.md
 day3/__init__.py
 day3/agent.py
+day3/evidence.py
 day3/lab.py
 day3/menu.py
 day3/r21/data/research_data.csv

@@ -8,15 +8,31 @@ import os
 
 from app import model_chat, providers
 from day3 import TOKEN_FILE, URL
+from day3.evidence import mismatch
 from hub.client import connect
 
-QUESTION = ("Compare the mean learning gains for groups A and B. "
-            "Give both gains and A minus B in score points.")
+MODEL = "llama3.2:3b"
+INSTRUCTIONS = (
+    "Use one available tool to answer the data question. Keep group labels exactly as requested, "
+    "even for invalid inputs. In comparisons the two arguments are positional: the first group "
+    "minus the second. After a result, report only the requested data, including the sign and units. "
+    "Never infer statistical significance or causation. If there is an error, explain it briefly and stop."
+)
+BASELINE = ("You have no tools and no data. In one short sentence, state what information "
+            "you need. Do not invent scores or call functions.")
+
+
+def comparison(first, second):
+    return (f"Compare mean learning gains. First group: {first}. Second group: {second}. "
+            "Report both gains and the signed difference in score points.")
+
+
+QUESTION = comparison("A", "B")
 PROMPTS = {
     "1": "Show the synthetic records for group A and their count.",
     "2": "What is the mean learning gain for group B in score points?",
     "3": QUESTION,
-    "4": "Compare the mean learning gains in reverse order. Give B minus A in score points.",
+    "4": comparison("B", "A"),
 }
 RECOVERY = "Choose D3 1 Server in Run Task or run python -m day3.server. Check port 8766 and the two-hour session."
 
@@ -53,12 +69,28 @@ async def direct():
         return False
 
 
-async def ask(provider, prompt, with_tools=True):
+async def request(provider, prompt, with_tools=True):
     print(f"\n{'WITH CP4' if with_tools else 'WITHOUT TOOLS'} | {prompt}", flush=True)
+    catalogue = []
+
+    def trace(event, value):
+        if event == "tools/list":
+            catalogue.extend(value)
+        show(event, value)
+
+    options = {}
+    if provider == "ollama":
+        options = {"system_prompt": INSTRUCTIONS if with_tools else BASELINE, "ollama_temperature": 0}
     report = await model_chat.run_chat(
-        provider, prompt, with_tools, client_factory=client,
-        transport="streamable-http", observe=show,
+        provider, prompt, with_tools, client_factory=client, transport="streamable-http",
+        observe=trace, **options,
     )
+    report["catalogue"] = catalogue
+    return report
+
+
+async def ask(provider, prompt, with_tools=True, *, rehearsal=False):
+    report = await request(provider, prompt, with_tools)
     if report["error"]:
         print("Incomplete:", report["error"])
         if report["evidence_status"] == "connection_error":
@@ -67,11 +99,35 @@ async def ask(provider, prompt, with_tools=True):
     print("Answer:", report["answer"])
     if not with_tools:
         print("Baseline only. No MCP access.")
-        return True
+        return not report["catalogue"] and mismatch("0", report) is None
     if report["evidence_status"] != "tool_backed":
         print("NO SUCCESSFUL MCP CALL. This answer has no tool evidence.")
+        print("For comparisons, name the first group and the second group explicitly.")
         return False
-    print("MCP returned data. Check the tool, arguments, sign and units against the answer.")
+    for call in report["calls"]:
+        if call["status"] == "success" and call["name"] == "compare_groups":
+            data = call["result"]
+            fields = ("group_a", "group_b", "mean_gain_a", "mean_gain_b", "difference", "unit")
+            if not isinstance(data, dict) or not all(field in data for field in fields):
+                print("CHECK FAILED: Incomplete comparison result.")
+                return False
+            print("CP4 order:", data["group_a"], "-", data["group_b"], "=",
+                  data["mean_gain_a"], "-", data["mean_gain_b"], "=", data["difference"], data["unit"])
+    # Inspect the model's actual choice only after the conversation has finished.
+    key = next((k for k, question in PROMPTS.items() if prompt == question), None)
+    if key:
+        reason = mismatch(key, report, original=rehearsal)
+        if set(report["catalogue"]) != model_chat.ALLOWED:
+            reason = "Incomplete CP4 catalogue."
+        if reason:
+            print("CHECK FAILED:", reason)
+            return False
+        print("Preset call checked. Review the wording separately.")
+    else:
+        print("Free question. Check the actual request, group order and answer yourself.")
+        if any(c["status"] != "success" for c in report["calls"]):
+            print("A request failed in this turn. Review the trace before accepting any later result.")
+            return False
     return True
 
 
@@ -81,16 +137,28 @@ async def run(args):
     if args.provider == "ollama":
         settings = providers.settings()
         if "OLLAMA_MODEL" not in settings:
-            os.environ["OLLAMA_MODEL"] = "llama3.2:3b"
+            os.environ["OLLAMA_MODEL"] = MODEL
         if "OLLAMA_THINK" not in settings:
             os.environ["OLLAMA_THINK"] = "default"
     model, _, _ = providers.configuration(args.provider)
     print(f"Research Data Analyst | {args.provider} | {model}")
+    if args.live_check:
+        if model != MODEL:
+            print(f"Live check needs OLLAMA_MODEL={MODEL}. Check .env and the process environment.")
+            return False
+        passed = 0
+        for key in ("0", "1", "2", "3", "4"):
+            ok = await ask("ollama", PROMPTS.get(key, QUESTION), key != "0", rehearsal=True)
+            print(f"Case {key} {'PASS' if ok else 'FAIL'}", flush=True)
+            passed += int(ok)
+        print(f"Live Ollama checks: {passed}/5. Review model wording and units separately.")
+        return passed == 5
     if args.provider == "groq":
         print("Cloud mode. Only use synthetic prompts and synthetic CP4 records.")
     if args.ask:
         return await ask(args.provider, args.ask, not args.no_tools)
     print("Each question starts fresh. Enter a question or choose a shortcut.")
+    print("For comparisons, state the first and second groups explicitly. Verify CP4 order.")
     print("  0  Compare without tools       Enter / 3  Compare A minus B with CP4")
     print("  1  Records for A               2  Mean gain for B      4  B minus A")
     print("  d  Direct MCP check            q  Quit")
@@ -114,9 +182,12 @@ def main():
     parser.add_argument("provider", choices=("ollama", "groq", "direct"))
     parser.add_argument("--ask", help="Ask once and exit. Otherwise open the interactive menu.")
     parser.add_argument("--no-tools", action="store_true", help="Run --ask without MCP.")
+    parser.add_argument("--live-check", action="store_true", help="Rehearse all Ollama presets on original CP4 data.")
     parser.add_argument("--send-synthetic", action="store_true",
                         help="Allow sending reviewed synthetic data and prompts to Groq.")
     args = parser.parse_args()
+    if args.live_check and (args.provider != "ollama" or args.ask is not None or args.no_tools or args.send_synthetic):
+        parser.error("Use ollama --live-check alone.")
     if args.provider == "groq" and not args.send_synthetic:
         parser.error("Groq is a cloud service. Review the data and add --send-synthetic.")
     if args.provider == "direct" and (args.ask or args.no_tools):

@@ -111,6 +111,9 @@ def test_agent_sdk_to_cp4_and_back(provider, live, monkeypatch, capsys):
         if len(seen) == 1:
             assert {t["function"]["name"] for t in payload["tools"]} == {
                 "get_group_data", "calculate_learning_gain", "compare_groups"}
+            if provider == "ollama":
+                assert payload["options"]["temperature"] == 0
+                assert all("14.2" not in msg["content"] for msg in payload["messages"])
             args = {"group_a": "A", "group_b": "B"}
             call = {"type": "function", "function": {"name": "compare_groups",
                     "arguments": json.dumps(args) if provider == "groq" else args}}
@@ -125,7 +128,7 @@ def test_agent_sdk_to_cp4_and_back(provider, live, monkeypatch, capsys):
                 assert result["tool_call_id"] == "call_1"
             else:
                 assert result["tool_name"] == "compare_groups"
-            message["content"] = "A minus B is 14.2 points."
+            message["content"] = "A minus B is 14.2 points. A gained 22.0 and B gained 7.8."
         if provider == "ollama":
             return httpx.Response(200, json={"model": "test", "done": True, "message": message})
         return httpx.Response(200, json={"id": "test", "object": "chat.completion", "created": 1,
@@ -148,7 +151,7 @@ def test_agent_sdk_to_cp4_and_back(provider, live, monkeypatch, capsys):
 
 def test_text_only_is_not_mcp_evidence(live, monkeypatch, capsys):
     monkeypatch.setattr(providers, "configuration", lambda p: ("test", "", {}))
-    async def text_only(*args):
+    async def text_only(*args, **kwargs):
         return "test", {"content": "14.2 points"}
     monkeypatch.setattr(providers, "complete", text_only)
     assert not asyncio.run(agent.ask("ollama", agent.QUESTION))

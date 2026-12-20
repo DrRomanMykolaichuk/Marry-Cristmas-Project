@@ -45,6 +45,9 @@ def test_cloud_only_on_explicit_groq_choice():
                 continue
             provider, label = option["label"].split(" / ")
             args = menu.agent_args(option["value"])
+            if label == "Ask freely":
+                assert args == ["-m", "day3.agent", "ollama"]
+                continue
             if provider in ("Direct", "Backup"):
                 assert args == ["-m", "day3.agent", "direct"]
                 continue
@@ -95,3 +98,55 @@ def test_show_calls_rejects_and_recovers(checkpoint, last, tmp_path, monkeypatch
     asyncio.run(show_calls.show(checkpoint))
     output = capsys.readouterr().out
     assert output.index("RETURNED") < output.index("REJECTED") < output.rindex(last)
+
+
+def test_live_check_menu_uses_real_agent(monkeypatch):
+    monkeypatch.setattr(menu, "VENV", Path(sys.executable))
+    calls = []
+    monkeypatch.setattr(menu.subprocess, "call", lambda cmd, cwd: calls.append(cmd) or 0)
+    assert menu.invoke("live") == 0
+    assert calls == [[sys.executable, "-m", "day3.agent", "ollama", "--live-check"]]
+
+
+def test_signed_result_and_csv_edit_are_checked_after_inference():
+    from day3.evidence import mismatch
+
+    result = {"group_a": "B", "group_b": "A", "mean_gain_a": 7.8, "mean_gain_b": 22.0,
+              "difference": -14.2, "unit": "score points"}
+    call = {"name": "compare_groups", "arguments": {"group_a": "B", "group_b": "A"},
+            "result": result, "status": "success"}
+    report = {"calls": [call], "answer": "B 7.8, A 22, B minus A = −14.2 points",
+              "evidence_status": "tool_backed"}
+    assert mismatch("4", report, original=True) is None
+    assert "group order" in mismatch("3", report)
+    report["answer"] = "B 7.8, A 22, B minus A = 14.2 points"
+    assert "wrong sign" in mismatch("4", report)
+    result.update(mean_gain_b=23.0, difference=-15.2)
+    report["answer"] = "B 7.8, A 23, difference -15.2"
+    assert mismatch("4", report) is None
+    assert "original" in mismatch("4", report, original=True)
+    report["calls"].append(call)
+    assert mismatch("4", report)
+
+
+def test_no_automatic_correction_of_inverted_call(monkeypatch, capsys):
+    async def incorrect(provider, prompt, with_tools):
+        assert prompt == agent.PROMPTS["4"]
+        return {"error": None, "answer": "A 22, B 7.8, difference 14.2",
+                "catalogue": list(agent.model_chat.ALLOWED), "evidence_status": "tool_backed",
+                "calls": [{"name": "compare_groups", "status": "success",
+                           "arguments": {"group_a": "A", "group_b": "B"},
+                           "result": {"group_a": "A", "group_b": "B", "mean_gain_a": 22,
+                                      "mean_gain_b": 7.8, "difference": 14.2, "unit": "score points"}}]}
+    monkeypatch.setattr(agent, "request", incorrect)
+    assert not asyncio.run(agent.ask("ollama", agent.PROMPTS["4"]))
+    out = capsys.readouterr().out
+    assert "CP4 order: A - B" in out and "CHECK FAILED" in out
+    assert "DIRECT MCP" not in out
+
+
+def test_live_check_refuses_wrong_model(monkeypatch, capsys):
+    monkeypatch.setattr(agent.providers, "configuration", lambda _: ("different", "", {}))
+    monkeypatch.setattr(sys, "argv", ["day3.agent", "ollama", "--live-check"])
+    assert agent.main() == 1
+    assert "OLLAMA_MODEL=llama3.2:3b" in capsys.readouterr().out

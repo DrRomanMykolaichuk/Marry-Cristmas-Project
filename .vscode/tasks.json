@@ -67,7 +67,6 @@
         "cwd": "${workspaceFolder}",
         "env": {
           "PYTHONUTF8": "1",
-          "OLLAMA_TIMEOUT_SECONDS": "20",
           "PYTHONUNBUFFERED": "1"
         }
       },
@@ -141,7 +140,7 @@
     {
       "id": "agent",
       "type": "pickString",
-      "description": "Choose a single request. Groq cloud sends prompts and any tool results to Groq. Use synthetic data only.",
+        "description": "Choose a preset or ask freely. Groq cloud sends prompts and tool results to Groq. Use synthetic data only.",
       "options": [
         { "label": "Direct / A - B", "value": "direct" },
         { "label": "Ollama / No tools", "value": "o0" },
@@ -149,6 +148,7 @@
         { "label": "Ollama / B - A", "value": "o4" },
         { "label": "Ollama / Records A", "value": "o1" },
         { "label": "Ollama / Gain B", "value": "o2" },
+        { "label": "Ollama / Ask freely", "value": "free" },
         { "label": "Groq cloud / No tools", "value": "g0" },
         { "label": "Groq cloud / A - B", "value": "g3" },
         { "label": "Groq cloud / B - A", "value": "g4" },
@@ -188,6 +188,7 @@
         { "label": "Test agent", "value": "tests" },
         { "label": "Ollama / Download llama3.2:3b", "value": "pull" },
         { "label": "Ollama / Show model", "value": "show" },
+        { "label": "Ollama / Live check", "value": "live" },
         { "label": "CP0 / Python only", "value": "plain" }
       ]
     }
