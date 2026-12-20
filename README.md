@@ -39,6 +39,8 @@ Use **Run checks** in the Local diagnostics panel for a real reference verificat
 
 ### Instructor demonstration
 
+**Day 3 opening.** Start with the question on slide 1. Before the live run, introduce the server, agent and Run Task menu using the [instructor walkthrough](day3/README.md#before-the-first-call). Workshop videos belong on the instructor’s YouTube playlist. Keep video files out of Git. The local `.env` is visible in Explorer and ignored by Git. Close it before screen sharing.
+
 **[Day 3 · VS Code task menu](day3/README.md)**. Open the repository root in VS Code. Under **Terminal → Run Task…**, choose **D3 0 Setup** once, then **D3 1 Server**. Leave it running and choose **D3 2 Agent → Direct / A - B** for a real MCP comparison without a model. Start local Ollama with `llama3.2:3b` installed. Use **D3 4 Tools → Ollama / Live check** for five real model checks and **D3 2 Agent → Ollama / Ask freely** for audience questions. **D3 3 Lab** runs the checkpoints. The guide includes the [live slides](https://romanmykolaichuk.github.io/Marry-Cristmas-Project/day3-live.html), optional Ollama and Groq routes, and the 60-minute demonstration. No separate download of the teaching kit is needed.
 
 Open http://127.0.0.1:8000/demo after local launch. See [S8 guide](docs/instructor/s8.md). Actual direct evidence can be captured without any model. Live model traces and rehearsal timing remain pending.

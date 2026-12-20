@@ -2,6 +2,17 @@
 
 In 60 minutes, participants trace a real tool call, explain what each checkpoint adds and identify a change that a passing test can miss. Use the [Day 3 slides](https://romanmykolaichuk.github.io/Marry-Cristmas-Project/day3-live.html) or open `web/day3-live.html` locally in a browser.
 
+## Before the first call
+
+Start with a prediction. “Which group improved more? Which program do you expect to do the subtraction?” Give learners a few seconds to record their answers. Use **D3 · Behind the Magic — How Our MCP System Works** in the workshop YouTube playlist when available. The following walkthrough works offline too.
+
+1. In **Explorer**, open `build/day3/CP4/data/research_data.csv`. Point to one pair of scores. Then open CP4's `functions.py` and `server.py`. Python computes the result. The decorator exposes the function as an MCP tool.
+2. Show `day3/server.py`. The launcher loads CP4 and serves it on the local computer. The server stays open. A separate program in `day3/agent.py` discovers its tools, asks Ollama for a proposal, calls the selected tool via MCP and returns the result to the model.
+3. Open `.vscode/tasks.json`. Find the label `D3 1 Server` and the arguments `["-m", "day3.server"]`. The project defines the menu. Its configured Python interpreter runs `python -m day3.server`. The instructor does not have to type the command.
+4. In **Terminal → Run Task…**, enter **D3**. **0 Setup** prepares the environment, **1 Server** starts CP4, **2 Agent** opens the client choices, **3 Lab** runs checkpoint exercises and **4 Tools** provides checks. If a rehearsal server is still running, stop that task first or show its existing terminal. Avoid a second server on the same port.
+
+For the video, keep the media on YouTube. Do not add recordings or exports to this repository.
+
 ## Rehearse from a checkout
 
 1. Install Python 3.12 with the Python Launcher on Windows or Python 3.12 with venv support on Ubuntu. In desktop VS Code choose **File → Open Folder…** and select the repository root containing `.vscode/tasks.json`, `day3` and `scripts`. Review the checkout before granting workspace trust. No extensions or teaching archive are required.
@@ -12,7 +23,15 @@ In 60 minutes, participants trace a real tool call, explain what each checkpoint
 
 ### Rehearse with real Ollama
 
-6. Start Ollama. Select **D3 4 Tools → Ollama / Download llama3.2:3b** once, then **Ollama / Show model**. Check for `tools`. Downloading the model does not change existing settings. If you copied the root `.env.example`, set `OLLAMA_MODEL=llama3.2:3b` and `OLLAMA_THINK=default` in the ignored `.env`. Environment variables take priority. Close the file before sharing. The menu now respects the configured timeout (default 120 seconds per request).
+6. Before sharing, check the root `.env` in Explorer if it exists. It remains ignored by Git. On an older checkout, use **File → Open File…** and enter its path. No `.env` is required for the default local Day 3 model. Keep the real file closed during the session. Show only the example settings below.
+
+   ```dotenv
+   OLLAMA_MODEL=llama3.2:3b
+   OLLAMA_THINK=default
+   OLLAMA_TIMEOUT_SECONDS=120
+   ```
+
+   Start Ollama. Select **D3 4 Tools → Ollama / Download llama3.2:3b** once, then **Ollama / Show model**. Check for `tools`. Downloading the model does not change existing settings. If you copied the root `.env.example`, set `OLLAMA_MODEL=llama3.2:3b` and `OLLAMA_THINK=default` in the ignored `.env`. Environment variables take priority. Close the file before sharing. The menu now respects the configured timeout (default 120 seconds per request).
 7. Leave **D3 1 Server** running. On the original data, run **D3 4 Tools → Ollama / Live check**. Expect **Live Ollama checks: 5/5**. This uses the local model and the live CP4 server. The separate **Test agent** command uses simulated provider replies.
 8. Keep the trace visible. Read the model proposal `message.tool_calls`, then the server's `tools/call` and `[CP4]`, then the model answer. The agent offers all three discovered tools. It never turns plain text into a call, edits the proposed arguments or substitutes Direct for a missing model call. The independent checker in `day3/evidence.py` runs **after** inference.
 
@@ -41,15 +60,23 @@ In **Explorer**, expand **build → day3**. Right-click the earlier file and cho
 
 | Minutes | On screen | Ask the room |
 | --- | --- | --- |
-| 00–07 | Keep **D3 1 Server** visible. In **D3 2 Agent**, try **Ollama / No tools**, **Ollama / A - B**, then **Direct / A - B**. | Which output proves that a tool actually ran? |
-| 07–12 | Use the slide poll and diagram. Match the proposal, call and result to the two panes. | Which component has access to the ten scores? |
-| 12–20 | Open CP0’s CSV, `functions.py` and `expected.json`. Choose **D3 3 Lab → CP0 / Calculate**, then **CP0 / Test**. | How can Python produce 14.2 before MCP is involved? |
-| 20–27 | Compare CP0 and CP1 folders. Open CP1’s new `server.py`. Choose **CP1 / List tools** and **CP1 / Show calls**. | Predict the outcomes for A, C and A again. What does recovery show? |
+| 00–02 | Slide 1. Invite a prediction about the paired scores. | What evidence would you need to sign the report? |
+| 02–06 | Show the D3 YouTube introduction or use the offline walkthrough above. | Which program stays running? |
+| 06–08 | Slide 2. Collect votes in chat before revealing D. Then show the diagram on slide 3. | Who selects the tool and who subtracts? |
+| 08–10 | Show the label and arguments in `.vscode/tasks.json`. Open **Terminal → Run Task… → D3**. | Where do these entries come from? |
+| 10–15 | Start **D3 1 Server** once. In **D3 2 Agent → Ollama / Ask freely**, enter the comparison prompt below. | Where is the proposal? Did the same arguments reach CP4? |
+| 15–20 | In the interactive session use `0` (no tools), Enter (same question with tools), `d` (direct control), then `q`. | Which run shows a model-selected call? |
+| 20–24 | In CP0 open the CSV and `functions.py`. Run **D3 3 Lab → CP0 / Calculate** and **CP0 / Test**. | How does Python compute a gain? |
+| 24–27 | Open CP1’s `server.py`. Run **CP1 / List tools** and **CP1 / Show calls**. | Predict A, C and A again. What does recovery show? |
 | 27–35 | Compare CP1 and CP2 `server.py` and `expected.json`. Choose **CP2 / List tools** and **CP2 / Test**. | Which group’s mean is checked? |
 | 35–45 | Run the two CSV edits below. Compare CP2 and R21 `expected.json`, `probe.py`, `functions.py` and `schemas.py`. | Why does one test pass and the other fail? |
 | 45–52 | Compare CP2 → CP3 → CP4 `server.py`. Choose **CP3 / Show calls** and **CP4 / List tools**. Open CP4’s `PROJECT-NOTES.md` and `load_cp4` in `day3/server.py`. | What changes when the same groups are supplied twice? What does CP4 add to the three tools? |
 | 52–58 | Return to **D3 2 Agent → Ollama / B - A** or use **D3 3 Lab → CP4 / Show calls**. Alternatively, edit the live CP4 CSV as below. | Predict −14.2 for reversed arguments. Distinguish a reversal from changed data. |
 | 58–60 | Run **D3 4 Tools → Check data**. Each participant names a tool, its arguments, result with units and one limitation. | Which test will you add to your Day 4 project? |
+
+**First live prompt** (type or paste it without naming a tool)
+
+> Compare mean learning gains. First group: A. Second group: B. Report both gains and the signed difference in score points.
 
 ### Three separate CSVs
 

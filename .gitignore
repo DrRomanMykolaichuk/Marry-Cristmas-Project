@@ -6,6 +6,15 @@ private/
 readiness.local.csv
 *.pem
 *.key
+# Keep workshop video on YouTube, outside source and release archives.
+*.[mM][pP]4
+*.[mM][oO][vV]
+*.[mM]4[vV]
+*.[wW][eE][bB][mM]
+*.[mM][kK][vV]
+*.[aA][vV][iI]
+*.[mM][pP][eE][gG]
+*.[mM][pP][gG]
 # Python environment and caches
 .venv/
 venv/
