@@ -18,7 +18,7 @@ FILES = (
     "worksheet.txt", "support-report.txt", "data/research.csv", "data/literature.csv",
     "data/planner.csv",
 )
-D3_VIDEO = "https://www.youtube.com/watch?v=feK8-RkoFHI&list=PLE7TjGu3Sh18&index=37"
+D3_VIDEO = "https://www.youtube.com/watch?v=oRXNAkgkKmw&list=PLE7TjGu3Sh18&index=37"
 OFFLINE_README = """MCP for Science & Education — offline learning pack
 Extract the entire archive. Open index.html in a modern browser.
 Use help.html for support and fallback.html for printable activities.

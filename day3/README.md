@@ -4,7 +4,7 @@ In 60 minutes, participants trace a real tool call, explain what each checkpoint
 
 ## Before the first call
 
-Start with a prediction. “Which group improved more? Which program do you expect to do the subtraction?” Give learners a few seconds to record their answers. Play [D3.01 · Behind the Magic — How Our MCP System Works](https://www.youtube.com/watch?v=feK8-RkoFHI&list=PLE7TjGu3Sh18&index=37) (3 min 49 s, English narration and captions) from the workshop playlist. The following walkthrough works offline too.
+Start with a prediction. “Which group improved more? Which program do you expect to do the subtraction?” Give learners a few seconds to record their answers. Play [D3.01 · Behind the Magic — How Our MCP System Works](https://www.youtube.com/watch?v=oRXNAkgkKmw&list=PLE7TjGu3Sh18&index=37) (3 min 49 s, English narration and captions) from the workshop playlist. The video tours the files and leaves the first request for the live session. At 3:26, ask which file defines the tools and which program requests them. Use the walkthrough below if the video is unavailable.
 
 1. In **Explorer**, open `build/day3/CP4/data/research_data.csv`. Point to one pair of scores. Then open CP4's `functions.py` and `server.py`. Python computes the result. The decorator exposes the function as an MCP tool.
 2. Show `day3/server.py`. The launcher loads CP4 and serves it on the local computer. The server stays open. A separate program in `day3/agent.py` discovers its tools, asks Ollama for a proposal, calls the selected tool via MCP and returns the result to the model.
