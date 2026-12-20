@@ -1,6 +1,6 @@
 {
   "files.exclude": {
-    ".env": true,
+    ".env": false,
     "private": true,
     ".venv": true,
     "**/__pycache__": true,

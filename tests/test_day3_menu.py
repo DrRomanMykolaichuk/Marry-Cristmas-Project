@@ -12,6 +12,15 @@ from day3.lab import DATA
 CONFIG = json.loads((ROOT / ".vscode/tasks.json").read_text(encoding="utf-8"))
 
 
+def test_presenter_can_find_local_settings_without_exposing_private_directory():
+    settings = json.loads((ROOT / ".vscode/settings.json").read_text(encoding="utf-8"))
+    assert settings["files.exclude"][".env"] is False
+    assert settings["explorer.excludeGitIgnore"] is False
+    assert settings["files.exclude"]["private"] is True
+    ignored = (ROOT / ".gitignore").read_text(encoding="utf-8").splitlines()
+    assert ".env" in ignored and "private/" in ignored
+
+
 def test_tasks_use_workspace_and_known_actions():
     tasks = CONFIG["tasks"]
     assert [t["label"] for t in tasks] == [
