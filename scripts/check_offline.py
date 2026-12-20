@@ -3,7 +3,7 @@ import hashlib
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
-from scripts.package_portal import build, FILES, WEB
+from scripts.package_portal import build, FILES, WEB, D3_VIDEO
 from scripts.check_portal import Portal
 from scripts.package_starters import online_paths, archive_names
 
@@ -30,6 +30,12 @@ def main():
                     page.feed(archive.read(name).decode("utf-8"))
                     assert len(page.ids) == len(set(page.ids))
                     pages[name] = page
+            for name in ("index.html", "missions.html"):
+                online = Portal()
+                online.feed((first.parent.parent / name).read_text(encoding="utf-8"))
+                assert online.refs.count(D3_VIDEO) == 1
+                assert [url for url in online.refs if url != D3_VIDEO] == pages[name].refs
+                assert D3_VIDEO not in pages[name].refs
             for name, page in pages.items():
                 for ref in page.refs:
                     path, _, fragment = ref.partition("#")

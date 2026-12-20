@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import shutil
+from html import escape
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 from scripts.package_starters import build_starters
@@ -17,6 +18,7 @@ FILES = (
     "worksheet.txt", "support-report.txt", "data/research.csv", "data/literature.csv",
     "data/planner.csv",
 )
+D3_VIDEO = "https://www.youtube.com/watch?v=feK8-RkoFHI&list=PLE7TjGu3Sh18&index=37"
 OFFLINE_README = """MCP for Science & Education — offline learning pack
 Extract the entire archive. Open index.html in a modern browser.
 Use help.html for support and fallback.html for printable activities.
@@ -53,6 +55,16 @@ def build(output):
             z.writestr(info, data)
     digest = hashlib.sha256(archive.read_bytes()).hexdigest()
     archive.with_suffix(".zip.sha256").write_text(digest + "  " + archive.name + "\n", encoding="ascii")
+    # Only the online site links out. The ZIP retains the local walkthrough.
+    marker = "<!-- D3 video -->"
+    link = (f'<a href="{escape(D3_VIDEO)}" target="_blank" rel="noopener noreferrer">'
+            'D3.01 | Behind the Magic · YouTube (English, 3:49)</a><br>')
+    for page in ("index.html", "missions.html"):
+        path = output / page
+        source = path.read_text(encoding="utf-8")
+        if source.count(marker) != 1:
+            raise ValueError(f"Expected one D3 video slot in {page}")
+        path.write_text(source.replace(marker, link), encoding="utf-8", newline="\n")
     build_starters(output)
     return archive
 
