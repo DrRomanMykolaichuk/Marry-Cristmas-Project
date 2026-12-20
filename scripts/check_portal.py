@@ -55,8 +55,8 @@ def main():
     live = Portal()
     live.feed((WEB / "day3-live.html").read_text(encoding="utf-8"))
     assert len(live.ids) == len(set(live.ids))
-    assert {"opening", "poll", "trace", "reveal", "direct", "model"} <= set(live.ids)
-    assert set(live.refs) == {"favicon.svg", "index.html#day3"}
+    assert {"opening", "plain", "compare", "wrapper", "agent", "tasks", "quiz", "reveal", "project", "kit"} <= set(live.ids)
+    assert set(live.refs) == {"favicon.svg", "index.html#day3", "starter-lab.html#research"}
     assert "day3-live.html" in parser.refs
     assert 'href="day3-live.html"' in (WEB / "missions.html").read_text(encoding="utf-8")
     lab = (WEB / "playground.html").read_text(encoding="utf-8")
