@@ -24,7 +24,16 @@ Which VS Code task starts the agent?
 What result did I see in the demonstration?
 My question for the instructor:
 
+DAY 4 — Essential · 40 minutes
+1. From a Python function to an MCP tool (20 min) · ____ / 2 (pass 2/2)
+Which observation helped me distinguish a discovery problem from an invalid call?
+2. MCP workshop final assessment (20 min) · ____ / 12 (pass 9/12)
+One answer I can justify and the evidence I used:
+Attempt or correction I want to remember:
+Keep both results privately. Mark Day 4 complete after passing both parts.
+
 DAY 4–5 — My MCP server and agent
+Separate preparation for the Day 5 demonstration
 Choose one starter · Research / Literature / Planner
 Who needs my answer?
 My question in everyday language:

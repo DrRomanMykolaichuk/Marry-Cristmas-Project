@@ -35,7 +35,12 @@ def test_independent_schedule_and_evidence_gates():
     for day in (2, 4):
         section = text.split(f"## Day {day} —", 1)[1].split("\n## ", 1)[0]
         spans = re.findall(r"^\| (\d+)–(\d+) \|", section, flags=re.M)
-        assert spans == [("0","5"),("5","15"),("15","25"),("25","35"),("35","40")]
+        if day == 2:
+            assert spans == [("0","5"),("5","15"),("15","25"),("25","35"),("35","40")]
+        else:
+            assert spans == [("0","20"),("20","40")]
+            assert "day4-mcp.html" in section and "day4-test.html" in section
+            assert "2/2" in section and "9/12" in section
     guide = (GUIDE / "s13.md").read_text(encoding="utf-8")
     assert "physical rehearsal deferred" in guide
     assert "five minutes" in guide.lower()

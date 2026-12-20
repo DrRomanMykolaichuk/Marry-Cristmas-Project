@@ -21,16 +21,26 @@ Instructor support: use the agreed private channel during the proposed up-to-30-
 
 Optional Advanced: after Essential, follow the [180-minute Day 2 plan](../../../web/advanced.html#day2). Use one CP2 folder to personalise two tools, verify actual calls and save a private checkpoint.
 
-## Day 4 — Design Your Academic Tool
-Target 40 minutes, acceptable 35–45 minutes; Advanced 180 minutes total including Essential.
+## Day 4 — MCP course and final assessment
+
+For the Day 4 assignment, share the [Essential mission](../../../web/missions.html#mission4) directly. Target 40 minutes. These two activities also cover the first 40 minutes of the 180-minute Advanced route.
 
 | Minutes | Participant action | Expected check |
 |---|---|---|
-| 0–5 | Read the [five-slide visual guide](../../../web/day4-presentation.html). Choose one CP4 download. | Research, Literature or Planner |
-| 5–15 | Open START-HERE.md. Try the two VS Code tasks on a prepared machine. | A running original example |
-| 15–25 | Modify the synthetic data or logic. Update the tool description. | Personal server change |
-| 25–35 | Adapt the agent role, question and limit. Run the agent. | A selected tool and actual result |
-| 35–40 | Rehearse your Day 5 demonstration. | One question, one result and one limit |
+| 0–20 | Complete [From a Python function to an MCP tool](../../../web/day4-mcp.html). Distinguish discovery and invocation. | 2/2 decisions and one explanation supported by an observation |
+| 20–40 | Complete the [workshop final assessment](../../../web/day4-test.html). | At least 9/12, with review of missed items |
+
+The 75% threshold applies separately to each activity. There is no timer. Retakes are available in the browser. The first part scores decisions only. Review the written reasoning privately. The second part uses three independent assessment sections.
+
+| Items | Workshop material | Time |
+|---|---|---|
+| Q1–4 | Days 1–2, gain, missing observations and causal claims | 7 min |
+| Q5–8 | Day 3, CP0 and CP4, argument order, registration and evidence of execution | 7 min |
+| Q9–12 | Days 1–4, server identity, independent checks, input validation and interpretation | 6 min |
+
+Use the [worksheet](../../../web/worksheet.txt) or saved results for a browser self-check. The checkboxes are self-reported. For LMS tracking import the two [SCORM packages](../../../web/missions.html#mission4) in order and set each to require a pass. An LMS controls reattempts. For a manual route use the [paper prompts](../../../web/fallback.html#day4) and the assessment with JavaScript disabled.
+
+Prepare the [Day 5 CP4 demonstration](../../../web/missions.html#day5-build) separately. The test assesses interpretation. Actual tool execution is observed in the demonstration.
 
 Optional Advanced: continue the same Day 2 folder (personal CP2 project) via the [180-minute Day 4 plan](../../../web/advanced.html#day4). Register a third tool, preserve both personal tools, independently predict and test, document and repeat in a clean copy, and save a private checkpoint. CP3/CP4 are separate recovery snapshots. Use optional [guided vibe coding](../../../web/vibe-coding.html) or manual editing. Use the CP4 agent and VS Code tasks with local Ollama. No cloud account is required. Stop live troubleshooting after five minutes.
 
@@ -43,4 +53,4 @@ Optional Advanced: continue the same Day 2 folder (personal CP2 project) via the
 
 Final submission: 30 December 2026, exact time and channel pending. No compulsory presentation slides are required. Demonstrate the working project on Day 5. Review privately using Pass / Revision required. No automatic grading from progress checkboxes.
 
-Facilitation notes for the independent guides: [Day 2](day2-speaker-notes.md) and [Day 4](day4-speaker-notes.md). The first five minutes are included in each 40-minute mission, not additional work.
+Facilitation notes for the independent guides: [Day 2](day2-speaker-notes.md) and [Day 4](day4-speaker-notes.md). The Day 2 guide opens its mission. The Day 4 build guide supports separate Day 5 preparation.

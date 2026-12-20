@@ -16,7 +16,7 @@ Begin in Explorer. Move between the slide and the file with the same name. Use t
 | 57–69 | 8 | “First I’ll run Python directly. Now let’s do it through the agent.” | D3 3 Lab → CP0 / Calculate. D3 1 Server. D3 2 Agent → Ollama / Ask freely. Press Enter. |
 | 69–74 | 9 | “Now I only need the mean gain for B.” | Ask question 6 before showing the second example. Run the B request. |
 | 74–82 | 10 | “What would you like to see again?” | Reopen the requested file. |
-| 82–90 | 11 | “Choose one starter today. Build your server and agent on Day 4. Show them on Day 5.” | One of the three CP4 downloads and START-HERE.md. |
+| 82–90 | 11 | “Complete the course and final assessment on Day 4. Prepare your CP4 demonstration separately for Day 5.” | One of the three CP4 downloads and START-HERE.md. |
 
 ## Six questions
 

@@ -37,5 +37,5 @@ Day 1: [10-slide presentation](../../../web/day1-presentation.html) · [30-minut
 
 Day 2: [presentation](../../../web/day2-presentation.html) · [notes](day2-speaker-notes.md).
 Day 3: [live slides](../../../web/day3-live.html) · [notes](day3-speaker-notes.md).
-Day 4: [presentation](../../../web/day4-presentation.html) · [notes](day4-speaker-notes.md).
+Day 4 · [course, 20 min](../../../web/day4-mcp.html) · [final assessment, 20 min](../../../web/day4-test.html) · [separate build guide](../../../web/day4-presentation.html) · [notes](day4-speaker-notes.md).
 Day 5: [presentation](../../../web/day5-presentation.html) · [notes](day5-speaker-notes.md).

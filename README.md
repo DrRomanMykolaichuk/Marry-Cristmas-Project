@@ -11,7 +11,7 @@ An international hands-on bootcamp for doctoral students, researchers, universit
 - Day 2 and Day 4 are independent sessions. Allow about 40 minutes each with a prepared environment and extra time for the extended path. Preserve Day 2 work when adapting a CP4 project.
 - Essential: 340–360 minutes; extended opportunity: 630 minutes (10.5 hours). Day 0 browser check: five additional minutes.
 - Final submission within seven calendar days after Day 5.
-- Day 3 connects a Python function to a model-selected MCP tool. On Day 4 personalise one project. On Day 5 demonstrate your own server and agent.
+- Day 3 connects a Python function to a model-selected MCP tool. On Day 4 complete the [Essential course](web/day4-mcp.html) and [final assessment](web/day4-test.html) in English, 20 minutes each. On Day 5 demonstrate your own server and agent.
 - The participant agent uses local Ollama with llama3.2:3b. No paid service or API key is required.
 
 The sequence is independent of weekdays. Live dates: 18, 21 and 23 December 2026. Time zone, meeting times, links and participant readiness remain pending.
@@ -80,7 +80,7 @@ Five English browser decks with separate instructor notes, 33 slides and 75 plan
 - Day 1: [deck](web/day1-presentation.html) · [speaker notes](docs/instructor/rehearsal/day1-speaker-notes.md)
 - Day 2: [deck](web/day2-presentation.html) · [speaker notes](docs/instructor/rehearsal/day2-speaker-notes.md)
 - Day 3 · [live slides](web/day3-live.html) · [printable recap](web/day3-presentation.html) · [speaker notes](docs/instructor/rehearsal/day3-speaker-notes.md)
-- Day 4: [deck](web/day4-presentation.html) · [speaker notes](docs/instructor/rehearsal/day4-speaker-notes.md)
+- Day 4 · [Essential mission](web/missions.html#mission4) · [separate CP4 build guide](web/day4-presentation.html) · [speaker notes](docs/instructor/rehearsal/day4-speaker-notes.md)
 - Day 5: [deck](web/day5-presentation.html) · [speaker notes](docs/instructor/rehearsal/day5-speaker-notes.md)
 
 ### S16 — Parallel Advanced path (rc.4)

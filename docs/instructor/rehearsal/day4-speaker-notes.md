@@ -1,6 +1,6 @@
 # Day 4 · Build your server and agent
 
-Use the [five-slide guide](../../../web/day4-presentation.html) during the opening five minutes. Keep Day 2 work and use a separate working copy if starting from CP4.
+Start with [Day 4 Essential](../../../web/missions.html#mission4). The course and final assessment take 20 minutes each. Use this [five-slide guide](../../../web/day4-presentation.html) separately for Day 5 preparation. Timings below are relative to the guide. Keep Day 2 work and use a separate working copy if starting from CP4.
 
 ## Slide 01 — Choose a starter
 

@@ -1,0 +1,151 @@
+{
+  "schema": "cc.course/1",
+  "lang": "en",
+  "title": "MCP workshop final assessment",
+  "goal": "Interpret learning gains, trace an MCP request and diagnose a failed tool call using evidence.",
+  "audience": "Workshop participants",
+  "lessons": [
+    {
+      "schema": "cc.lesson/1",
+      "lang": "en",
+      "name": "Independent assessment",
+      "code": "Q2",
+      "title": "Evidence and learning gains",
+      "minutes": 7,
+      "goal": "Decide what the observations support. All records in this assessment are synthetic.",
+      "audience": "Workshop participants",
+      "mode": "score",
+      "blocks": [
+        {
+          "title": "1 · Missing evidence",
+          "body": "A report gives final means of 87 for group A and 79 for group B. Which additional evidence would let you compare the mean gains of the same learners?",
+          "key": "2",
+          "feedback": "Gain compares the same learners before and after. A higher final mean can come from a higher starting point.",
+          "type": "single",
+          "options": "The number of assignments in each course\nThe starting scores for the learners included in each final mean\nA second AI summary of the final means\nThe maximum possible final score alone"
+        },
+        {
+          "title": "2 · Signed difference",
+          "body": "A different class has these mean scores on the same scale.\nA went from 66 to 82. B went from 54 to 77.\nCalculate gain(A) minus gain(B). Enter a signed number if negative.",
+          "key": "-7",
+          "feedback": "A gained 16 and B gained 23. The requested order gives 16 − 23 = −7 points. Taking the absolute value would lose the direction.",
+          "type": "numeric",
+          "unit": "points",
+          "tolerance": "0"
+        },
+        {
+          "title": "3 · Interpreting a comparison",
+          "body": "Two existing classes used different teaching methods. One class gained six more points on average. No other differences between the classes were controlled. Which sentence belongs in the results?",
+          "key": "4",
+          "feedback": "The group averages describe a difference. They cannot establish an individual effect or isolate the teaching method from other influences.",
+          "type": "single",
+          "options": "The method caused a six-point improvement.\nEvery learner in the first class gained six more points.\nThe group with the higher gain also had the higher final mean.\nThe observed mean gains differed by six points. The cause remains uncertain."
+        },
+        {
+          "title": "4 · Missing input",
+          "body": "A learner has an after score of 72. The before field is blank. The comparison requires both scores and has no imputation rule. What should the tool do?",
+          "key": "1",
+          "feedback": "A blank records an unknown value. Each substitution creates an unsupported gain and can change the comparison.",
+          "type": "single",
+          "options": "Flag the missing value and request a valid starting score.\nUse zero as the starting score.\nUse the final score as the starting score.\nReplace the missing score with the group average."
+        }
+      ],
+      "pass": 75
+    },
+    {
+      "schema": "cc.lesson/1",
+      "lang": "en",
+      "name": "Independent assessment",
+      "code": "Q2",
+      "title": "From a local calculation to a tool call",
+      "minutes": 7,
+      "goal": "Trace the Day 3 Research example across CP0, CP4 and the agent.",
+      "audience": "Workshop participants",
+      "mode": "score",
+      "blocks": [
+        {
+          "title": "5 · Two copies of the data",
+          "body": "You changed a record in build/day3/CP0 and the direct result changed. The CP4 server still returns the previous result. What should you compare first?",
+          "key": "3",
+          "feedback": "The two examples read separate files. Check their inputs before attributing a difference to the model or the calculation.",
+          "type": "single",
+          "options": "The wording of the question in the chat\nThe wording of the tool description in CP4\nThe data files read by the CP0 and CP4 working copies\nThe display precision of the final answer"
+        },
+        {
+          "title": "6 · Argument order",
+          "body": "The Research tool returns the mean gain of the first group minus the mean gain of the second. In this run A gained 22.0 and B gained 7.8. The recorded call is compare_groups(\"B\", \"A\"). What difference should the server return? Use a decimal point.",
+          "key": "-14.2",
+          "feedback": "B comes first in this call. The result is 7.8 − 22.0 = −14.2 points. Reversing the arguments reverses the sign.",
+          "type": "numeric",
+          "unit": "points",
+          "tolerance": "0"
+        },
+        {
+          "title": "7 · Registration and launch",
+          "body": "A colleague needs to inspect how the Research comparison is exposed to the agent, including the decorator and the function wrapper. Which file should you open in the prepared Day 3 repository?",
+          "key": "1",
+          "feedback": "The CP4 server module registers the research tools and delegates calculations to functions.py. The separate day3/server.py launcher loads the registered server.",
+          "type": "single",
+          "options": "build/day3/CP4/server.py\nday3/server.py\nbuild/day3/CP0/functions.py\n.vscode/tasks.json"
+        },
+        {
+          "title": "8 · Verifying execution",
+          "body": "The agent says it used the comparison tool. Which evidence best distinguishes a real call from a plausible answer produced without that call?",
+          "key": "4",
+          "feedback": "Discovery shows what is available. A matched request and response show what was executed and what it returned. The model may still describe that result incorrectly.",
+          "type": "single",
+          "options": "A screenshot of the simulated Playground result\nThe tool name in the final sentence\nA successful tools/list response alone\nThe actual tools/call request with arguments and its corresponding server response"
+        }
+      ],
+      "pass": 75
+    },
+    {
+      "schema": "cc.lesson/1",
+      "lang": "en",
+      "name": "Independent assessment",
+      "code": "Q2",
+      "title": "Checking the tool and its output",
+      "minutes": 6,
+      "goal": "Choose the next check using the observed symptom.",
+      "audience": "Workshop participants",
+      "mode": "score",
+      "blocks": [
+        {
+          "title": "9 · Multiple servers",
+          "body": "A new registered tool appears in your local test. Your agent can list tools, but only sees an older set from another workshop. What is the most informative next check?",
+          "key": "2",
+          "feedback": "The list came from a running server. The older set points to a possible server or version mismatch. Confirm the target and repeat discovery there.",
+          "type": "single",
+          "options": "Change the arguments sent to the missing tool.\nCompare the agent’s server address and running project version with the local test.\nChange the output rounding in the new tool.\nRewrite the final answer in the system prompt."
+        },
+        {
+          "title": "10 · Independent check",
+          "body": "A planning tool reports hours remaining. The synthetic plan has tasks of 8, 5, 4 and 9 hours. Only the 5-hour and 9-hour tasks are complete. How many hours remain?",
+          "key": "12",
+          "feedback": "The open tasks take 8 + 4 = 12 hours. Independently computing the expected result gives you a check on the tool output.",
+          "type": "numeric",
+          "unit": "hours",
+          "tolerance": "0"
+        },
+        {
+          "title": "11 · Validating the call",
+          "body": "The discovered comparison tool accepts group_a and group_b and requires distinct groups. A trace shows group_a = \"A\" and group_b = \"A\". The question asks for A minus B. What is the smallest justified repair?",
+          "key": "3",
+          "feedback": "The tool was discovered and received the request. The values violate its contract. Supply the two requested groups in the right order and verify the result.",
+          "type": "single",
+          "options": "Rename the registered tool and repeat discovery.\nTreat the rejected call as a difference of zero.\nSend group_a = \"A\" and group_b = \"B\" and check the returned difference.\nAsk the model to infer the missing result from the tool description."
+        },
+        {
+          "title": "12 · A misleading summary",
+          "body": "A verified call returns 3 matching papers out of 12. The agent writes “Three quarters of the papers matched.” What should you report?",
+          "key": "2",
+          "feedback": "The count is evidence from the server. The proportion is 3 ÷ 12 = 0.25. A successful call does not guarantee that the generated explanation is accurate.",
+          "type": "single",
+          "options": "The verbal summary, since the call succeeded.\nThree of twelve, or 25%, with a note that the agent misinterpreted the result.\nNine of twelve, since the others did not match.\nOnly the tool name, since the two accounts disagree."
+        }
+      ],
+      "pass": 75
+    }
+  ],
+  "pass": 75
+}

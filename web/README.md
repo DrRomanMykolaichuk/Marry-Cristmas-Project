@@ -43,3 +43,13 @@ Typography scales with the actual slide container rather than the viewport; cont
 ## Day 3 live opening
 
 Open `day3-live.html` from Day 3 for the 60-minute Research Data Analyst option. The existing 90-minute route remains available. Use 1–3 or the arrow keys to navigate. The plot uses the original ten paired Research scores. For the poll, collect letters in the meeting chat before revealing the answer. Choices are local, with no storage or transmission. Switch between the example model request and the direct check to compare the evidence. These are explanatory slides. Run the actual demonstration in VS Code.
+
+## Day 4 Essential
+
+Launch [the course](day4-mcp.html), then [the final assessment](day4-test.html). Both run offline. Browser attempts start over on refresh. Results are local self-checks and each can be saved as a text file. This static site provides no authenticated grading or protected answer bank.
+
+The course comes from the [English MCP example in ContentCreator Studio 1.3](https://github.com/DrRomanMykolaichuk/ContentCreator/tree/c4cf3a5ca1b14a103cf770aa5b1f6587a672acaf/studio/examples). The workshop assessment uses three Q2 sections. Edit [the assessment project](../docs/instructor/rehearsal/day4-test.json) with Studio’s course import. Run the pedagogical review before exporting. Keep the HTML activity JSON, the printable questions and the corresponding SCORM export in sync. Both portal pages share the Studio reader with a local result panel and workshop navigation.
+
+The [course ZIP](day4-mcp-scorm12.zip) and [test ZIP](day4-test-scorm12.zip) are separate SCORM 1.2 imports. Configure the LMS to require a pass in both. Neither the offline portal archive nor the starter downloads are LMS packages.
+
+Run `python scripts/check_portal.py` for package and content checks, `python -m scripts.check_offline` for the offline pack and `python -m scripts.check_journey_browser` with Playwright Chromium for learner journeys.
