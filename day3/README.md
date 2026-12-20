@@ -17,7 +17,7 @@ For the video, keep the media on YouTube. Do not add recordings or exports to th
 
 1. Install Python 3.12 with the Python Launcher on Windows or Python 3.12 with venv support on Ubuntu. In desktop VS Code choose **File → Open Folder…** and select the repository root containing `.vscode/tasks.json`, `day3` and `scripts`. Review the checkout before granting workspace trust. No extensions or teaching archive are required.
 2. Choose **Terminal → Run Task… → D3 0 Setup** while online. Wait for the environment check and real MCP smoke test to pass. Setup installs the locked packages in `.venv` and prepares **build/day3** with CP0–CP4 and R21. It keeps edits from earlier rehearsals. On a SOCKS network it also installs `socksio==1.0.0`.
-3. Use **Terminal → Run Task…** for each selection below. Run **D3 4 Tools → Check data**, then **D3 4 Tools → Test agent**. Expect six matching CSVs and six passing agent tests. The agent tests use real local MCP with simulated provider responses.
+3. Use **Terminal → Run Task…** for each selection below. Run **D3 4 Tools → Check data**, then **D3 4 Tools → Test agent**. Expect six matching CSVs and all agent tests to pass. The agent tests use real local MCP with simulated provider responses.
 4. Start **D3 1 Server** and leave it running. Wait for `http://127.0.0.1:8766/mcp`. Keep this port local. Leave the web app and instructor hub closed. The session expires after two hours.
 5. Choose **D3 2 Agent → Direct / A - B**. The server and client share a split panel. Look for `tools/list`, `tools/call` and `compare_groups` with A first. The synthetic data give **22.0 − 7.8 = 14.2 score points**. This check needs no model or API key. Each preset runs once. **Ollama / Ask freely** stays open until you enter `q`.
 
@@ -43,7 +43,7 @@ For the video, keep the media on YouTube. Do not add recordings or exports to th
 | Ollama / A - B | `compare_groups(group_a="A", group_b="B")` | 22.0 − 7.8 = 14.2 score points |
 | Ollama / B - A | `compare_groups(group_a="B", group_b="A")` | 7.8 − 22.0 = −14.2 score points |
 
-For each tool-enabled preset, expect exactly one successful call with the right arguments. Check **CP4 order** against the question. The field names represent positions. The numeric checks look for values in the answer and flag a wrong sign. Review group labels, wording, units and the absence of causal or significance claims yourself. **Live check** also checks the original reference values. During CSV edits use the individual presets instead.
+For each tool-enabled Ollama preset, expect exactly one successful call with the right arguments. Check **CP4 order** against the question. The field names represent positions. The numeric checks look for values in the answer and flag a wrong sign. Review group labels, wording, units and the absence of causal or significance claims yourself. **Live check** also checks the original reference values. During CSV edits use the individual presets instead.
 
 **D3 2 Agent → Ollama / Ask freely** opens an interactive session. Type English questions without tool names. Try “How much did group A improve, on average?” and “How many records belong to group B? Show the individual scores.” Then ask for group C and repeat with B. Look for rejection followed by recovery. Each turn starts fresh. Use `q` to exit.
 
@@ -52,6 +52,10 @@ For each tool-enabled preset, expect exactly one successful call with the right 
 ### Alternative provider
 
 - For Groq, configure the ignored root `.env` before sharing the screen. Close that file. Choosing **Groq cloud** authorizes sending the prompt and any tool definitions and results to Groq. Use only synthetic data. Keep credentials and `private/day3.token` off screen.
+- With **D3 1 Server** running, select **D3 2 Agent → Groq cloud / A - B**, then **Groq cloud / B - A**. On the original CSV expect **+14.2** and **−14.2** score points. Ask who performed the subtraction.
+  - One `compare_groups` call means CP4 returned the difference. Check **CP4 order**.
+  - Two `calculate_learning_gain` calls mean CP4 returned one gain per group. Groq supplies the difference. The agent checks both numbers and the signed result in question order, even if B was fetched first. Look for **two CP4 gains**. The raw trace keeps both calls.
+- A model request is a conversation turn. Two tool calls followed by a third request for the final answer can be valid. If the check fails, inspect the groups, units, errors and signed result. Use **Direct / A - B** as an independent control. It runs without a model.
 - With either provider, try **No tools** and **A - B** on the same question. Compare the model’s proposed call with the server log. If the model skips the call or is unavailable, use **Direct / A - B** and identify the result as a direct client call.
 
 ## The 60-minute demonstration
