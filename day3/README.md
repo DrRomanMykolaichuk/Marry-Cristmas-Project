@@ -8,11 +8,30 @@ In 60 minutes, participants trace a real tool call, explain what each checkpoint
 2. Choose **Terminal → Run Task… → D3 0 Setup** while online. Wait for the environment check and real MCP smoke test to pass. Setup installs the locked packages in `.venv` and prepares **build/day3** with CP0–CP4 and R21. It keeps edits from earlier rehearsals. On a SOCKS network it also installs `socksio==1.0.0`.
 3. Use **Terminal → Run Task…** for each selection below. Run **D3 4 Tools → Check data**, then **D3 4 Tools → Test agent**. Expect six matching CSVs and six passing agent tests. The agent tests use real local MCP with simulated provider responses.
 4. Start **D3 1 Server** and leave it running. Wait for `http://127.0.0.1:8766/mcp`. Keep this port local. Leave the web app and instructor hub closed. The session expires after two hours.
-5. Choose **D3 2 Agent → Direct / A - B**. The server and client share a split panel. Look for `tools/list`, `tools/call` and `compare_groups` with A first. The synthetic data give **22.0 − 7.8 = 14.2 score points**. This check needs no model or API key. Each Agent choice runs once. Repeat a choice to send another request.
+5. Choose **D3 2 Agent → Direct / A - B**. The server and client share a split panel. Look for `tools/list`, `tools/call` and `compare_groups` with A first. The synthetic data give **22.0 − 7.8 = 14.2 score points**. This check needs no model or API key. Each preset runs once. **Ollama / Ask freely** stays open until you enter `q`.
 
-### Optional models
+### Rehearse with real Ollama
 
-- For Ollama, start the local application. Use **D3 4 Tools → Ollama / Download llama3.2:3b** once, then **Ollama / Show model**. Check for tool support. Existing model settings take precedence. Allow time to load the model before class.
+6. Start Ollama. Select **D3 4 Tools → Ollama / Download llama3.2:3b** once, then **Ollama / Show model**. Check for `tools`. Downloading the model does not change existing settings. If you copied the root `.env.example`, set `OLLAMA_MODEL=llama3.2:3b` and `OLLAMA_THINK=default` in the ignored `.env`. Environment variables take priority. Close the file before sharing. The menu now respects the configured timeout (default 120 seconds per request).
+7. Leave **D3 1 Server** running. On the original data, run **D3 4 Tools → Ollama / Live check**. Expect **Live Ollama checks: 5/5**. This uses the local model and the live CP4 server. The separate **Test agent** command uses simulated provider replies.
+8. Keep the trace visible. Read the model proposal `message.tool_calls`, then the server's `tools/call` and `[CP4]`, then the model answer. The agent offers all three discovered tools. It never turns plain text into a call, edits the proposed arguments or substitutes Direct for a missing model call. The independent checker in `day3/evidence.py` runs **after** inference.
+
+| Agent choice | Expected model request | Original CP4 observation |
+| --- | --- | --- |
+| Ollama / No tools | Same question as A - B, no MCP access | No discovery or call. Check that the model admits the missing data. |
+| Ollama / Records A | `get_group_data(group="A")` | 5 records. Compare the rows with the CSV. |
+| Ollama / Gain B | `calculate_learning_gain(group="B")` | 7.8 score points |
+| Ollama / A - B | `compare_groups(group_a="A", group_b="B")` | 22.0 − 7.8 = 14.2 score points |
+| Ollama / B - A | `compare_groups(group_a="B", group_b="A")` | 7.8 − 22.0 = −14.2 score points |
+
+For each tool-enabled preset, expect exactly one successful call with the right arguments. Check **CP4 order** against the question. The field names represent positions. The numeric checks look for values in the answer and flag a wrong sign. Review group labels, wording, units and the absence of causal or significance claims yourself. **Live check** also checks the original reference values. During CSV edits use the individual presets instead.
+
+**D3 2 Agent → Ollama / Ask freely** opens an interactive session. Type English questions without tool names. Try “How much did group A improve, on average?” and “How many records belong to group B? Show the individual scores.” Then ask for group C and repeat with B. Look for rejection followed by recovery. Each turn starts fresh. Use `q` to exit.
+
+**A useful failure to discuss.** In the initial real run, “in reverse order” still led to A first. The revised presets explicitly identify the first and second groups and use temperature 0 in Day 3 Ollama requests. Free phrasing such as “Subtract the average learning gain of A from that of B” can still produce invalid arguments. The agent keeps the failed call and error visible and withholds unsupported model text. A rejected call once led to invented scores in the raw model response. In interactive mode, type `4` to try the B minus A preset. Rephrase as “Compare mean learning gains. First group: B. Second group: A. Report both gains and the signed difference in score points.” Compare that with the original trace. A successful free call still needs human review.
+
+### Alternative provider
+
 - For Groq, configure the ignored root `.env` before sharing the screen. Close that file. Choosing **Groq cloud** authorizes sending the prompt and any tool definitions and results to Groq. Use only synthetic data. Keep credentials and `private/day3.token` off screen.
 - With either provider, try **No tools** and **A - B** on the same question. Compare the model’s proposed call with the server log. If the model skips the call or is unavailable, use **Direct / A - B** and identify the result as a direct client call.
 
@@ -40,7 +59,7 @@ Edit only the generated `data/research_data.csv` under the specified folder. Sav
 | --- | --- | --- |
 | CP2 | `1,A,45,68` → `1,A,45,73` | **CP2 / Test** still passes because it checks the A count and B mean. **CP2 / Calculate** gives 15.2. Restore 68. |
 | R21 | First run **R21 / Test** at 73. Change `1,A,45,73` → `1,A,45,68`. | **R21 / Test** should fail on the A records. The stronger checks also cover both groups’ gains. Restore 73 and rerun to see PASS. |
-| CP4 | `1,A,45,68` → `1,A,45,73` | **Direct / A - B** now gives 15.2 without restarting. Restore 68 and run it again for 14.2. |
+| CP4 | `1,A,45,68` → `1,A,45,73` | Run **Ollama / A - B** and **Direct / A - B** without restarting. Both should return 15.2. **Ollama / B - A** should give −15.2. Restore 68 and verify 14.2 and −14.2. |
 
 The HTTP server reads only the CP4 CSV. **Check data** compares all six CSVs without modifying them. A descriptive difference alone cannot establish causation. Keep the personal Day 2 project separate for Day 4.
 
@@ -86,7 +105,7 @@ Choose one interactive agent command. The second command explicitly allows cloud
 .\.venv\Scripts\python.exe -m day3.agent groq --send-synthetic
 ```
 
-Type any question or use a shortcut. Each turn starts fresh. Use `--ask "What is the mean learning gain for group B?"` for a single run, optionally with `--no-tools` for a baseline. A run with tools enabled exits with a failure status if no MCP call succeeds.
+For a repeatable five-case run, add `--live-check` to the Ollama command. In interactive mode, type any question or use a shortcut. Each turn starts fresh. Use `--ask "What is the mean learning gain for group B?"` for a single run, optionally with `--no-tools` for a baseline. Single requests fail when no MCP call succeeds or the preset evidence check fails.
 
 ### Interactive shortcuts
 

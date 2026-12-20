@@ -24,7 +24,8 @@ LAB_ACTIONS = {
     "cp3_list": ("CP3", "describe_tools"), "cp3_calls": ("CP3", "calls"), "cp3_test": ("CP3", "probe"),
     "cp4_list": ("CP4", "describe_tools"), "cp4_calls": ("CP4", "calls"), "cp4_test": ("CP4", "probe"),
 }
-TOOLS = ("check", "tests", "pull", "show", "plain")
+AGENT["free"] = ("ollama", None)
+TOOLS = ("check", "tests", "pull", "show", "plain", "live")
 
 
 def setup():
@@ -76,7 +77,7 @@ def agent_args(action):
 
     provider, key = AGENT[action]
     args = ["-m", "day3.agent", provider]
-    if provider == "direct":
+    if provider == "direct" or key is None:
         return args
     if provider == "groq":
         args.append("--send-synthetic")
@@ -121,6 +122,8 @@ def invoke(action):
         raise ValueError("Choose Terminal > Run Task > D3 0 Setup first.")
     if action == "tests":
         return subprocess.call([str(VENV), "-m", "pytest", "-q", "tests/test_day3_agent.py"], cwd=ROOT)
+    if action == "live":
+        return subprocess.call([str(VENV), "-m", "day3.agent", "ollama", "--live-check"], cwd=ROOT)
     if action in AGENT:
         return subprocess.call([str(VENV), *agent_args(action)], cwd=ROOT)
     return run_lab(action)

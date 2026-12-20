@@ -183,13 +183,13 @@ def ollama_request(url, payload):
             client.close()
 
 
-async def complete(provider, messages, tools):
+async def complete(provider, messages, tools, *, ollama_temperature=0.2):
     model, url, headers = configuration(provider)
     payload = {"model": model, "messages": messages, "stream": False}
     if tools:
         payload["tools"] = tools
     if provider == "ollama":
-        payload["options"] = {"temperature": 0.2, "num_predict": 512}
+        payload["options"] = {"temperature": ollama_temperature, "num_predict": 512}
         payload["keep_alive"] = "30m"
         think = ollama_think()
         if think is not None:

@@ -36,7 +36,7 @@ def parse_call(call):
 
 
 async def run_chat(provider, prompt, with_tools, *, client_factory=None, transport="stdio",
-                   observe=None):
+                   observe=None, system_prompt=None, ollama_temperature=None):
     """Run the same bounded agent with the web host or a separately started MCP server."""
     connect = create_client if client_factory is None else client_factory
 
@@ -50,7 +50,7 @@ async def run_chat(provider, prompt, with_tools, *, client_factory=None, transpo
     model = None
     system = SYSTEM if with_tools else ("You are an academic learning assistant. No tools or dataset are available in this mode. "
               "Do not attempt tool calls or invent dataset values. Explain missing information and the method when needed.")
-    messages = [{"role": "system", "content": system},
+    messages = [{"role": "system", "content": system_prompt or system},
                 {"role": "user", "content": prompt}]
 
     def finish(status, answer=None, error=None):
@@ -79,7 +79,10 @@ async def run_chat(provider, prompt, with_tools, *, client_factory=None, transpo
             for round_index in range(MAX_ROUNDS):
                 events.append("Model request " + str(round_index + 1) + ": " + provider)
                 notify("model request", round_index + 1)
-                model, message = await providers.complete(provider, messages, definitions)
+                options = {}
+                if provider == "ollama" and ollama_temperature is not None:
+                    options["ollama_temperature"] = ollama_temperature
+                model, message = await providers.complete(provider, messages, definitions, **options)
                 requested = message.get("tool_calls", [])
                 if requested is None:
                     requested = []
