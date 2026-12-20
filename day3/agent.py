@@ -81,6 +81,12 @@ async def request(provider, prompt, with_tools=True):
     options = {}
     if provider == "ollama":
         options = {"system_prompt": INSTRUCTIONS if with_tools else BASELINE, "ollama_temperature": 0}
+    elif provider == "groq" and with_tools:
+        options["system_prompt"] = (
+            model_chat.SYSTEM + " Prefer a single tool that answers the whole question. "
+            "For comparisons, preserve the requested group order. Report both numeric gains "
+            "and the signed difference (first minus second) in score points."
+        )
     report = await model_chat.run_chat(
         provider, prompt, with_tools, client_factory=client, transport="streamable-http",
         observe=trace, **options,
@@ -125,8 +131,10 @@ async def ask(provider, prompt, with_tools=True, *, rehearsal=False):
         if reason:
             print("CHECK FAILED:", reason)
             return False
+        if len(report["calls"]) == 2:
+            print("Verified the model's signed difference from two CP4 gains in question order.")
     print("Answer:", report["answer"])
-    print("Preset call checked. Review the wording separately." if key else
+    print("Preset evidence checked. Review the wording separately." if key else
           "Free question. Check the actual request, group order and answer yourself.")
     return True
 
