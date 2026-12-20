@@ -2,3 +2,12 @@
 
 /* Prevent long commands and tool identifiers from widening a narrow page. */
 .wrap{min-width:0}.mission,.tracks article,.hero>div{min-width:0;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere}a{overflow-wrap:anywhere}
+
+/* Day 4 Essential launch links */
+.essential-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:.8rem;margin:1rem 0}
+.essential-steps a,#mission4 .lab-link{display:block;border-radius:9px;padding:.85rem 1rem;background:var(--teal);color:white;text-decoration:none;font-weight:650}
+.essential-steps a+a,#mission4 [href="day4-test.html"]{background:var(--navy)}
+.essential-steps span{display:block;font-size:.78rem;font-weight:500;letter-spacing:.05em;text-transform:uppercase;margin-bottom:.25rem}
+.essential-steps a:hover,#mission4 .lab-link:hover{text-decoration:underline}
+.essential-steps a:focus-visible,#mission4 .lab-link:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+@media print{.essential-steps a,#mission4 .lab-link{background:white!important;color:black;border:1px solid}}

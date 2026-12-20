@@ -138,6 +138,71 @@ def verify_all_decks(page, url, evidence):
     print("PASS: all 33 slides at five viewport sizes; print layout and PDF page counts.")
 
 
+def day4_course(page):
+    expect(page.locator("h1")).to_have_text("From a Python function to an MCP tool")
+    # Complete the practice interactions, then diagnose the two cases.
+    page.evaluate("""() => {
+        const next = () => document.querySelector('#next').click()
+        const check = () => document.querySelector('#check').click()
+        const answer = n => {
+            document.querySelector('.box input[value="' + n + '"]').click()
+            check()
+            next()
+        }
+        document.querySelector('.box summary').click()
+        next()
+        document.querySelectorAll('.box select').forEach((box,i) => {
+            box.value = spec.blocks[1].rows.split('\\n')[i].split('|').pop().trim()
+        })
+        check()
+        next()
+        next()
+        for (const n of [2,3,1]) answer(n)
+        for (const line of spec.blocks[6].rows.split('\\n')) {
+            Array.from(document.querySelectorAll('.box button.option')).find(el => el.textContent === line).click()
+        }
+        check()
+        next()
+        for (const [n,why] of [[3,'Missing from the list'],[2,'The field names differ']]) {
+            answer(n)
+            document.querySelector('.box textarea').value = why
+            document.querySelector('.box .check').click()
+            next()
+        }
+    }""")
+    expect(page.locator("#result")).to_have_text("Passed · 2 of 2 correct")
+    page.locator("#continue").click()
+
+
+def day4_assessment(page, misses):
+    expect(page.locator("h1")).to_have_text("MCP workshop final assessment")
+    page.locator("#check").click()
+    expect(page.locator("#next")).to_be_disabled()
+    # Independent answer sequence. Numbers in strings are typed, other values are option indices.
+    for i, value in enumerate([2, "-7", 4, 1, 3, "-14.2", 1, 4, 2, "12", 3, 2]):
+        if isinstance(value, str):
+            page.locator(".box input").fill("999" if i < misses else value)
+        else:
+            option = value % 4 + 1 if i < misses else value
+            page.locator(f'.box input[value="{option}"]').check()
+        page.locator("#check").click()
+        expect(page.locator("#msg")).to_contain_text("Review follows at the end")
+        page.locator("#next").click()
+    expect(page.locator("#run details:not(.outline)")).to_have_count(12)
+    result = ("Passed" if misses <= 3 else "Not passed") + f" · {12-misses} of 12 correct"
+    expect(page.locator("#result")).to_have_text(result)
+    if misses > 3:
+        expect(page.locator("#continue")).to_be_hidden()
+        page.get_by_role("button", name="Try again").click()
+        expect(page.locator("#record")).to_be_hidden()
+    else:
+        with page.expect_download() as saved:
+            page.locator("#save").click()
+        assert result in saved.value.path().read_text(encoding="utf-8")
+        page.locator("#continue").click()
+        expect(page.locator('input[data-day="4"]')).not_to_be_checked()
+
+
 def main():
     evidence = Path("journey-evidence")
     evidence.mkdir(exist_ok=True)
@@ -190,6 +255,16 @@ def main():
                 expect(page.locator("#mission2")).to_contain_text("40 min independent")
                 page.goto(url+"missions.html#mission4")
                 expect(page.locator("#mission4")).to_contain_text("40 min independent")
+                page.locator("#mission4 summary").click()
+                for slug in ("mcp", "test"):
+                    name = f"day4-{slug}-scorm12.zip"
+                    with page.expect_download() as package:
+                        page.locator(f'#mission4 a[href="{name}"]').click()
+                    assert package.value.path().read_bytes() == (site/name).read_bytes()
+                page.locator('#mission4 a[href="day4-mcp.html"]').click()
+                day4_course(page)
+                day4_assessment(page, 4)
+                day4_assessment(page, 3)
                 page.goto(url+"cases.html#literature")
                 expect(page.locator("#literature")).to_contain_text("Academic writing support")
                 with page.expect_download() as dl:
@@ -244,6 +319,9 @@ def main():
                 page = context.new_page()
                 page.on("pageerror", lambda exc: errors.append(str(exc)))
                 page.goto((offline/"index.html").as_uri())
+                page.locator('#day4 a[href="day4-mcp.html"]').click()
+                day4_course(page)
+                day4_assessment(page, 0)
                 page.get_by_role("link", name="Start the first challenge").click()
                 challenge(page)
                 experiments(page)
@@ -268,6 +346,10 @@ def main():
                 expect(page.locator("#day2")).to_contain_text("Missing")
                 expect(page.locator("#answers")).to_contain_text("14.2")
                 page.screenshot(path=str(evidence/"manual-fallback.png"), full_page=True)
+                page.locator('#day4 a[href="day4-test.html"]').click()
+                expect(page.locator("noscript section")).to_have_count(12)
+                page.locator("noscript summary").click()
+                expect(page.locator("noscript details li")).to_have_count(12)
                 for day, count in [(1,10),(2,4),(3,8),(4,5),(5,6)]:
                     page.goto((offline/f"day{day}-presentation.html").as_uri())
                     expect(page.locator(".slide:visible")).to_have_count(count)

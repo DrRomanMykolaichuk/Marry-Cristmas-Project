@@ -2,7 +2,7 @@
 
 90 minutes for researchers and instructors who attended Day 1. Use [11 slides and six questions](../../../web/day3-live.html) alongside Explorer. The [printable recap](../../../web/day3-presentation.html) and [YouTube code tour](https://www.youtube.com/watch?v=oRXNAkgkKmw&list=PLE7TjGu3Sh18&index=37) are for later reference.
 
-By the end, participants can locate the calculation and tool registration, trace an agent call, start the example in VS Code and describe what to adapt for Day 4.
+By the end, participants can locate the calculation and tool registration, trace an agent call, start the example in VS Code and describe what to adapt for the Day 5 demonstration.
 
 ## Before sharing
 
@@ -89,7 +89,7 @@ Explain what actually happened. With two gain calls, the server supplied two mea
 
 ## 82–90 — 11 · Day 4 assignment
 
-**Screen/action:** “Choose one CP4 starter. Build your own MCP server and agent for a question from your work. Use synthetic data. On Day 5, show us your changes, run the agent and explain the result.”
+**Screen/action:** Open [Day 4 Essential](../../../web/missions.html#mission4). “Take the MCP course, then the final assessment. Allow 20 minutes for each and keep both results. Separately, prepare a short CP4 demonstration for Day 5 using synthetic data.”
 
 Choose [Research, Literature or Planner](../../../web/starter-lab.html#projects). Extract one CP4 ZIP to a new folder and keep previous work. The downloaded project has its own agent.py and .vscode/tasks.json. Read START-HERE.md. With Python 3.12 and local Ollama running llama3.2:3b use **1 Prepare project** once. Change the synthetic data or calculation and the tool description in server.py. Adapt ROLE, QUESTION and LIMIT in agent.py. Use **2 Ask my agent**. This agent starts its own server, lets the model select a tool and prints the server’s result directly.
 

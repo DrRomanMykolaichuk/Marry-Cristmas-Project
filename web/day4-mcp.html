@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>From a Python function to an MCP tool | Day 4 Essential</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="day4-player.css">
+<script src="day4-player.js" defer></script>
+</head>
+<body>
+<main>
+<header>
+<nav><a href="missions.html#mission4">← Day 4 mission</a><span>Essential · 1 of 2 · 20 min</span></nav>
+<h1>From a Python function to an MCP tool</h1>
+<p>Diagnose a discovery or invocation problem in MCP.</p>
+<p class="meta">Work through six activities. Both scored decisions must be correct. Write down the evidence for each decision. Stay on this page until you finish. Reloading starts a new attempt.</p>
+</header>
+<noscript><p>JavaScript is off. Use the <a href="fallback.html#day4">printable course activity</a>.</p></noscript>
+<div id="run"></div>
+<footer class="meta">
+<section id="record" hidden>
+<h2 id="result"></h2>
+<p>Save the result privately before you leave. The portal does not send scores to your instructor.</p>
+<button type="button" id="save">Save result (.txt)</button>
+<a class="continue" id="continue" href="day4-test.html">Continue to the final assessment →</a>
+<p id="retry" hidden>Open the missed questions above, review the explanations and select Try again.</p>
+</section>
+<p>ContentCreator Studio 1.3 · <a href="worksheet.txt" download>Workshop worksheet</a></p>
+</footer>
+</main>
+<script type="application/json" id="activity">
+{
+  "title": "From a Python function to an MCP tool",
+  "lang": "en",
+  "goal": "Diagnose a discovery or invocation problem in MCP.",
+  "pass": 75,
+  "audience": "IT students",
+  "minutes": 20,
+  "chapters": [
+    {
+      "start": 0,
+      "length": 2,
+      "code": "B2",
+      "name": "Glossary in context",
+      "title": "Concepts and features",
+      "goal": "Look up the terms and match them with their features.",
+      "minutes": 3,
+      "scored": false
+    },
+    {
+      "start": 2,
+      "length": 2,
+      "code": "V2",
+      "name": "Structural diagram",
+      "title": "From first action to result",
+      "goal": "Trace dependencies between the steps.",
+      "minutes": 4,
+      "scored": false
+    },
+    {
+      "start": 4,
+      "length": 2,
+      "code": "T1",
+      "name": "Step-by-step trainer",
+      "title": "Guided decisions",
+      "goal": "Choose the next action at two stages, with corrective practice.",
+      "minutes": 4,
+      "scored": false
+    },
+    {
+      "start": 6,
+      "length": 1,
+      "code": "W1",
+      "name": "Order the steps",
+      "title": "Reconstruct the procedure",
+      "goal": "Reconstruct the specified order without hints.",
+      "minutes": 4,
+      "scored": false
+    },
+    {
+      "start": 7,
+      "length": 2,
+      "code": "D1",
+      "name": "Situational decision",
+      "title": "Situational decision · From a Python function to an MCP tool · 1",
+      "goal": "Choose an action and explain your evidence.",
+      "minutes": 2,
+      "scored": true
+    },
+    {
+      "start": 9,
+      "length": 2,
+      "code": "D1",
+      "name": "Situational decision",
+      "title": "Situational decision · From a Python function to an MCP tool · 2",
+      "goal": "Choose an action and explain your evidence.",
+      "minutes": 3,
+      "scored": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "terms",
+      "title": "Glossary",
+      "body": "Find two concepts you might confuse. Identify a distinguishing feature of each.",
+      "rows": "Python function | computes a result from the supplied arguments.\n@mcp.tool() decorator | registers a function as a tool on a FastMCP server.\nMCP server | exposes the tool and handles tool calls.\nMCP client | requests the tool list and sends tool calls to the server.",
+      "credit": false
+    },
+    {
+      "type": "match",
+      "title": "Match the pairs",
+      "body": "Choose the definition of each term.",
+      "rows": "Python function | computes a result from the supplied arguments.\n@mcp.tool() decorator | registers a function as a tool on a FastMCP server.\nMCP server | exposes the tool and handles tool calls.\nMCP client | requests the tool list and sends tool calls to the server.",
+      "credit": false
+    },
+    {
+      "type": "flow",
+      "title": "Sequence",
+      "body": "Find the step that prepares the final action.",
+      "rows": "Write count_rows(values) to return len(values).\nTest the function locally with three records and an empty list.\nCreate a FastMCP instance and add @mcp.tool() above the function definition.\nStart the server and connect a client.\nRequest tools/list and verify the name and input schema of count_rows.\nInvoke count_rows through tools/call with three records and compare the result to the local test.",
+      "credit": false
+    },
+    {
+      "type": "single",
+      "title": "What comes next?",
+      "body": "In this procedure the following step has just been completed\n«Request tools/list and verify the name and input schema of count_rows.»\nChoose the immediate next step.",
+      "options": "Test the function locally with three records and an empty list.\nInvoke count_rows through tools/call with three records and compare the result to the local test.\nCreate a FastMCP instance and add @mcp.tool() above the function definition.\nStart the server and connect a client.",
+      "key": "2",
+      "feedback": "Request tools/list and verify the name and input schema of count_rows. → Invoke count_rows through tools/call with three records and compare the result to the local test.",
+      "credit": false
+    },
+    {
+      "type": "gate",
+      "title": "What comes next?",
+      "body": "In this procedure the following step has just been completed\n«Write count_rows(values) to return len(values).»\nChoose the immediate next step.",
+      "options": "Start the server and connect a client.\nRequest tools/list and verify the name and input schema of count_rows.\nTest the function locally with three records and an empty list.\nInvoke count_rows through tools/call with three records and compare the result to the local test.",
+      "key": "3",
+      "feedback": "Write count_rows(values) to return len(values). → Test the function locally with three records and an empty list.",
+      "credit": false
+    },
+    {
+      "type": "gate",
+      "title": "What comes next?",
+      "body": "In this procedure the following step has just been completed\n«Create a FastMCP instance and add @mcp.tool() above the function definition.»\nChoose the immediate next step.",
+      "options": "Start the server and connect a client.\nTest the function locally with three records and an empty list.\nRequest tools/list and verify the name and input schema of count_rows.\nInvoke count_rows through tools/call with three records and compare the result to the local test.",
+      "key": "1",
+      "feedback": "Create a FastMCP instance and add @mcp.tool() above the function definition. → Start the server and connect a client.",
+      "credit": false
+    },
+    {
+      "type": "order",
+      "title": "Order the steps",
+      "body": "Select the cards from first to last. The reference order is the one specified by the source.",
+      "rows": "Write count_rows(values) to return len(values).\nTest the function locally with three records and an empty list.\nCreate a FastMCP instance and add @mcp.tool() above the function definition.\nStart the server and connect a client.\nRequest tools/list and verify the name and input schema of count_rows.\nInvoke count_rows through tools/call with three records and compare the result to the local test.",
+      "feedback": "Check your first deviation against the sequence.\nWrite count_rows(values) to return len(values). → Test the function locally with three records and an empty list. → Create a FastMCP instance and add @mcp.tool() above the function definition. → Start the server and connect a client. → Request tools/list and verify the name and input schema of count_rows. → Invoke count_rows through tools/call with three records and compare the result to the local test.",
+      "credit": false
+    },
+    {
+      "type": "single",
+      "title": "Decision 1",
+      "body": "The function counts rows correctly but is absent from the running server’s tool list. Which code change should you check first?",
+      "options": "The number of records in the test input\nThe wording of the agent’s final answer\nThe @mcp.tool() registration above the function",
+      "key": "3",
+      "feedback": "The local computation already works. FastMCP needs the function to be registered before it appears in the tool list.",
+      "credit": true
+    },
+    {
+      "type": "reflect",
+      "title": "Justification",
+      "body": "The function counts rows correctly but is absent from the running server’s tool list. Which code change should you check first?\nWhich condition matters? Why reject the alternative?",
+      "feedback": "Check condition, action and consequence. Justification needs instructor review.",
+      "credit": false
+    },
+    {
+      "type": "single",
+      "title": "Decision 2",
+      "body": "Simulation. tools/list shows filter_items with a values parameter. The client sends rows and gets an input error. What should you check first?",
+      "options": "Reformat the returned result\nCompare call fields with the tool schema\nCheck registration on the running server",
+      "key": "2",
+      "feedback": "Discovery worked. The field rows does not match values in the schema.",
+      "credit": true
+    },
+    {
+      "type": "reflect",
+      "title": "Justification",
+      "body": "Simulation. tools/list shows filter_items with a values parameter. The client sends rows and gets an input error. What should you check first?\nWhich condition matters? Why reject the alternative?",
+      "feedback": "Check condition, action and consequence. Justification needs instructor review.",
+      "credit": false
+    }
+  ],
+  "code": "COURSE",
+  "name": "Learning course",
+  "mode": "score"
+}
+</script>
+</body>
+</html>

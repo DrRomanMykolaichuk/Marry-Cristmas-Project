@@ -10,7 +10,7 @@ This is the operative MCP 3 / S16 plan for both routes. Start with [START-HERE](
 | 1 · 18 Dec | Would You Trust AI? | 90 min live |
 | 2 | Make the Answer Change / My First Academic MCP Tools | 40 min Essential (35–45); 180 min Advanced total |
 | 3 · 21 Dec | Can We Make the Tool Fail? | 90 min live |
-| 4 | Design Your Academic Tool / My Academic MCP Server | 40 min Essential (35–45); 180 min Advanced total |
+| 4 | MCP course and final assessment / My Academic MCP Server | 40 min Essential (35–45); 180 min Advanced total |
 | 5 · 23 Dec | Would You Use This Tool? | 90 min live |
 
 Essential workload 340–360 minutes (350 planned), excluding Day 0. Advanced totals 630 minutes including Essential; additional technical preparation may be needed. Three live sessions use BigBlueButton. Times and time zone are pending.
@@ -21,7 +21,7 @@ Essential workload 340–360 minutes (350 planned), excluding Day 0. Advanced to
 - Day 5 · 0–10 setup, 10–35 personal demonstrations, 35–55 discussion, 55–75 improvements, 75–90 review and private submission.
 
 ## Essential independent missions
-Day 2: vary the opening challenge scores, predict and verify changes, explain one limitation. Day 4 uses one CP4 project with synthetic data. Adapt the server and the agent. Prepare a working demonstration for Day 5. Use local Ollama on a prepared computer.
+Day 2: vary the opening challenge scores, predict and verify changes, explain one limitation. Day 4 includes the [MCP course](../../web/day4-mcp.html) for 20 minutes and the [workshop assessment](../../web/day4-test.html) for 20 minutes. Check 2/2 and at least 9/12 separately. Allow separate preparation for the Day 5 CP4 demonstration with synthetic data and local Ollama.
 
 ## Advanced route
 The [full Advanced path](../../web/advanced.html) restores 180-minute independent days including Essential. Days 2 and 4: Essential 40 minutes each (35–45 acceptable); Advanced 180 minutes total each, including Essential. Day 2: adapt two personal read-only tools from CP2 and save a private checkpoint (commit or reviewed ZIP). Day 4: continue the same Day 2 folder, add the third tool, test all three and save a private checkpoint. CP3/CP4 are separate recovery references; never overwrite the personal project. Use the optional [Vibe Coding Lab](../../web/vibe-coding.html) or manual editing. Private versioned source or archive accepted. See [S16](s16.md). The [S11A instructor hub guide](s11a.md) covers local and remote Streamable HTTP verification. The [S11B guide](s11b.md) covers VS Code client configuration and physical acceptance. Only demonstrate a remote service after an independent external-account test. Never forward the local web host. Participants do not need to publish a server to pass.

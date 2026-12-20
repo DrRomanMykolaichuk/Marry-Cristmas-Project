@@ -64,6 +64,7 @@ docs/instructor/rehearsal/day2-speaker-notes.md
 docs/instructor/rehearsal/day3-speaker-notes.md
 docs/instructor/rehearsal/day3.md
 docs/instructor/rehearsal/day4-speaker-notes.md
+docs/instructor/rehearsal/day4-test.json
 docs/instructor/rehearsal/day5-speaker-notes.md
 docs/instructor/rehearsal/day5.md
 docs/instructor/rehearsal/independent.md
@@ -137,6 +138,7 @@ starter/README.md
 starters/cases.json
 starters/common/.gitignore
 starters/common/AGENTS.md
+starters/common/agent.py
 starters/common/describe_tools.py
 starters/common/fresh_imports.py
 starters/common/prepare.py
@@ -153,6 +155,7 @@ starters/research/schemas.py
 tests/test_day1_presentation.py
 tests/test_day3_agent.py
 tests/test_day3_menu.py
+tests/test_day5_starters.py
 tests/test_demo.py
 tests/test_demo_ui.cjs
 tests/test_diagnostics.py
@@ -190,7 +193,13 @@ web/day1-presentation.js
 web/day2-presentation.html
 web/day3-live.html
 web/day3-presentation.html
+web/day4-mcp-scorm12.zip
+web/day4-mcp.html
+web/day4-player.css
+web/day4-player.js
 web/day4-presentation.html
+web/day4-test-scorm12.zip
+web/day4-test.html
 web/day5-presentation.html
 web/demo-guide.html
 web/fallback.html

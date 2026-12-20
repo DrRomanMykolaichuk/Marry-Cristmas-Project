@@ -12,6 +12,8 @@ WEB = ROOT / "web"
 FILES = (
     "index.html", "missions.html", "cases.html", "playground.html", "demo-guide.html",
     "help.html", "fallback.html", "vscode-lab.html", "starter-lab.html", "get-ready.html", "readiness-reply.txt", "day1-presentation.html", "day2-presentation.html", "day3-live.html", "day3-presentation.html", "day4-presentation.html", "day5-presentation.html", "advanced.html", "vibe-coding.html", "advanced-checkpoint.txt", "day1-presentation.css", "day1-presentation.js",
+    "day4-mcp.html", "day4-test.html", "day4-player.css", "day4-player.js",
+    "day4-mcp-scorm12.zip", "day4-test-scorm12.zip",
     "config/copilot-remote.example.json", "config/copilot-loopback.example.json",
     "config/local-legacy-remote.example.json", "config/local-legacy-stdio.example.json", "style.css", "missions.css", "playground.css",
     "app.js", "playground-core.js", "playground.js", "favicon.svg", "project.avif",
@@ -21,6 +23,7 @@ FILES = (
 D3_VIDEO = "https://www.youtube.com/watch?v=oRXNAkgkKmw&list=PLE7TjGu3Sh18&index=37"
 OFFLINE_README = """MCP for Science & Education — offline learning pack
 Extract the entire archive. Open index.html in a modern browser.
+For Day 4 Essential, open day4-mcp.html first, then day4-test.html. The SCORM ZIPs are for LMS import.
 Use help.html for support and fallback.html for printable activities.
 This pack does not contain a real MCP server, model, keys or private records.
 Online-only archive links and live meeting services need internet access.
