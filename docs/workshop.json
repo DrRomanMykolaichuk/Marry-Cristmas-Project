@@ -45,7 +45,7 @@
         "mode": "live",
         "minutes": 90,
         "date": "2026-12-21",
-        "topic": "Can We Make the Tool Fail?",
+        "topic": "The local MCP project in VS Code",
         "slot": null
       },
       {
@@ -54,7 +54,7 @@
         "required_minutes_min": 35,
         "required_minutes_max": 45,
         "extended_minutes": 180,
-        "topic": "Design Your Academic Tool"
+        "topic": "Build your server and agent"
       },
       {
         "day": 5,

@@ -122,6 +122,80 @@ If stuck, save your personal files and extract the matching checkpoint into a se
     return result
 
 
+# The class demonstration uses its own Research agent. Each participant archive
+# needs a local agent that discovers the tools of the chosen project instead.
+PROJECTS = {
+    "research": (
+        "Help a course leader compare learning gains for groups A and B in score points.",
+        "Compare mean learning gains. First group A. Second group B. What is the difference?",
+        "A = 22.0, B = 7.8 and A minus B = +14.2 score points.",
+        "Create a new synthetic cohort. How would a different set of scores affect your decision?",
+    ),
+    "literature": (
+        "Help an editor shortlist fictional records. Topics are education and research, years 2023 to 2026.",
+        "Which education records are from 2025 or later?",
+        "Two fictional records, L2 and L5.",
+        "Curate a new fictional shortlist. Which records should a reviewer read first?",
+    ),
+    "planner": (
+        "Help a project lead estimate work. Use Design, Experiment, Reporting or All for the whole project.",
+        "How many planned hours remain across All phases?",
+        "20 planned hours remain across all phases.",
+        "Revise pending tasks for a different project. Which phase needs more time than you have?",
+    ),
+}
+
+
+def project_files(case):
+    role, question, answer, change = PROJECTS[case]
+    code = (SOURCE / "common/agent.py").read_text(encoding="utf-8")
+    for name, value in (("ROLE", role), ("QUESTION", question), ("LIMIT", CASES[case]["limit"])):
+        code = code.replace(f'"__{name}__"', json.dumps(value))
+    tasks = {"version": "2.0.0", "tasks": [
+        {"label": "1 Prepare project", "type": "process", "command": "python3.12",
+         "args": ["prepare.py"], "windows": {"command": "py", "args": ["-3.12", "prepare.py"]},
+         "problemMatcher": [], "presentation": {"reveal": "silent", "echo": False}},
+        {"label": "2 Ask my agent", "type": "process", "command": "${workspaceFolder}/.venv/bin/python",
+         "windows": {"command": r"${workspaceFolder}\.venv\Scripts\python.exe"},
+         "args": ["agent.py"], "problemMatcher": [],
+         "presentation": {"focus": True, "clear": True, "echo": False}},
+    ]}
+    brief = f"""# Day 5 · {CASES[case]['title']}
+
+## First run
+Use only synthetic examples. Extract the whole ZIP in a new folder. Keep your Day 2 work.
+Use a computer with Python 3.12, VS Code and Ollama running with llama3.2:3b.
+In Ollama, download the model once if needed. No API key is used.
+
+1. Open the extracted folder with File → Open Folder. Review the project.
+2. Terminal → Run Task… → 1 Prepare project. Allow time for the first online installation.
+3. Terminal → Run Task… → 2 Ask my agent. Press Enter for “{question}”
+   The agent starts server.py for this question. A new task starts a fresh session.
+4. Compare the tool and input the model chose with your question. The original data imply
+   {answer} If the model chose poorly, make the question more specific and try again.
+   The printed values come from the server. You explain them.
+
+## Make your own version
+- Choose a user, a decision and one question. {change}
+- Server · Adapt one tool description in server.py to your situation. Change the synthetic
+  data in data/ or the calculation in functions.py. Keep the column names and supported inputs.
+  Save your edits. If you already have Day 2 work, bring your changes into a separate copy.
+- Agent · In agent.py rewrite ROLE, QUESTION and LIMIT for that user. Ask a natural question
+  without naming the tool. Never put the expected number in the question or instructions.
+- Predict what will change. Run 2 Ask my agent again and compare. Adjust the question if needed.
+  The supplied checks describe the original example. If your answers change, update your
+  independent expectations in expected.json before repeating the full preparation.
+- For Day 5, show your change, ask the question, point to the selected tool and result, and explain
+  what you would do. Name one limit. Allow 90 seconds. Invite a peer to change one input.
+
+A planning note helps you rehearse. A working server and agent are the demonstration.
+Never share a secret, personal record or private project. No public upload is required.
+"""
+    return {"agent.py": code.encode(), ".vscode/tasks.json": (json.dumps(tasks, indent=2)+"\n").encode(),
+            "START-HERE.md": brief.encode()}
+
+
+
 def build_starters(output):
     output = Path(output)
     for case in CASES:
@@ -129,7 +203,18 @@ def build_starters(output):
             path = output / f"downloads/starters/{case}-cp{stage}-{name}.zip"
             path.parent.mkdir(parents=True, exist_ok=True)
             with ZipFile(path, "w") as archive:
-                for filename, data in sorted(content(case, stage).items()):
+                files = content(case, stage)
+                if stage == 4:
+                    files.update(project_files(case))
+                    files["TECHNICAL.md"] = files["README.md"]
+                    files["README.md"] = files["START-HERE.md"] + b"\nSee TECHNICAL.md for optional details.\n"
+                    files["AGENTS.md"] += (
+                        b"\n## Current CP4 project\n"
+                        b"- Use START-HERE.md for this assignment. Preserve earlier work.\n"
+                        b"- This separate copy is editable. Adapt the server and the local agent.\n"
+                        b"- Keep the read-only tools, synthetic data and local Ollama endpoint.\n"
+                    )
+                for filename, data in sorted(files.items()):
                     info = ZipInfo(filename, date_time=(2026,12,12,0,0,0))
                     info.compress_type = ZIP_DEFLATED
                     info.external_attr = 0o644 << 16

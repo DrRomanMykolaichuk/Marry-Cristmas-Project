@@ -17,17 +17,17 @@ Essential workload 340–360 minutes (350 planned), excluding Day 0. Advanced to
 
 ## Live session outline
 - Day 1: 0–8 opening; 8–38 conceptual presentation; 38–53 direct demo; 53–65 CP0/CP1; 65–75 description change and discovery; 75–90 Day 2 routes.
-- Day 3: 0–10 review; 10–30 presentation; 30–50 same-question model comparison if verified; 50–65 selection/error/retry; 65–75 local/verified remote; 75–90 third-tool design.
-- Day 5: 0–10 status; 10–25 presentation; 25–40 common errors; 40–55 repair; 55–65 clean copy; 65–75 voluntary examples; 75–90 assessment and submission. No compulsory presentation.
+- Day 3 · [Local project in VS Code](../../web/day3-live.html). 0–8 repository, 8–21 CP0 and CP4, 21–36 server, 36–47 agent, 47–57 tasks, 57–74 demonstration, 74–82 questions, 82–90 Day 4 assignment.
+- Day 5 · 0–10 setup, 10–35 personal demonstrations, 35–55 discussion, 55–75 improvements, 75–90 review and private submission.
 
 ## Essential independent missions
-Day 2: vary the opening challenge scores, predict and verify changes, explain one limitation. Day 4: select an academic question and specify data, tool behaviour, known answer, invalid input and limitation. Use browser-only materials. No required coding or AI account.
+Day 2: vary the opening challenge scores, predict and verify changes, explain one limitation. Day 4 uses one CP4 project with synthetic data. Adapt the server and the agent. Prepare a working demonstration for Day 5. Use local Ollama on a prepared computer.
 
 ## Advanced route
 The [full Advanced path](../../web/advanced.html) restores 180-minute independent days including Essential. Days 2 and 4: Essential 40 minutes each (35–45 acceptable); Advanced 180 minutes total each, including Essential. Day 2: adapt two personal read-only tools from CP2 and save a private checkpoint (commit or reviewed ZIP). Day 4: continue the same Day 2 folder, add the third tool, test all three and save a private checkpoint. CP3/CP4 are separate recovery references; never overwrite the personal project. Use the optional [Vibe Coding Lab](../../web/vibe-coding.html) or manual editing. Private versioned source or archive accepted. See [S16](s16.md). The [S11A instructor hub guide](s11a.md) covers local and remote Streamable HTTP verification. The [S11B guide](s11b.md) covers VS Code client configuration and physical acceptance. Only demonstrate a remote service after an independent external-account test. Never forward the local web host. Participants do not need to publish a server to pass.
 
 ## Assessment and support
-Essential: completed experiments, evidence interpretation, individual tool design with verification and limitation. Advanced: Essential criteria plus three real read-only tools, tests, source and reproducible documentation. Record evidence type (simulation, instructor demonstration, own real call) separately. Submit privately by 30 December 2026; exact cutoff time pending. Use public or synthetic data only. Five-minute technical troubleshooting cap during live instruction; switch to Essential fallback. Optional independent-day support windows up to 30 minutes, to be confirmed.
+Essential includes a personal academic question and demonstration of the adapted server and agent. Advanced: Essential criteria plus three real read-only tools, tests, source and reproducible documentation. Record evidence type (simulation, instructor demonstration, own real call) separately. Submit privately by 30 December 2026; exact cutoff time pending. Use public or synthetic data only. Five-minute technical troubleshooting cap during live instruction; switch to Essential fallback. Optional independent-day support windows up to 30 minutes, to be confirmed.
 
 ## Release gates
 Follow the [roadmap](roadmap.md). Essential portal access and offline recovery must work without credentials. Real MCP and live model evidence are distinct. Remote access and VS Code compatibility must be physically tested; no claim of availability before acceptance. S3-DEP-01 remains open. 

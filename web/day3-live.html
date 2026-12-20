@@ -1,223 +1,299 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>From Magic to Mechanism · Day 3 · Research Data Analyst</title>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day 3 · The local MCP project in VS Code</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <style>
-:root{color-scheme:dark;--bg:#071521;--ink:#f3f8fc;--muted:#b6cad9;--sea:#79edd5;--gold:#ffcf8b;--rule:#355063;--panel:#102638;--mono:ui-monospace,Consolas,monospace}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:clamp(16px,1.55vw,28px)/1.45 system-ui,sans-serif}
+:root{--ink:#112d3c;--green:#006c63;--blue:#28539b;--line:#c7d5d6;--paper:#f8f8f2;--tint:#deeee8;--sub:#435e68;--white:#fff}
+body{background:var(--paper);color:var(--ink);font:clamp(18px,min(2vw,3.4vh),34px)/1.35 Arial,sans-serif;margin:0}
+button,a,select,input,textarea{font:inherit;color:inherit}
+button,select,.file{cursor:pointer;border:1px solid var(--line);padding:.45em .8em;background:white;border-radius:.38em;text-decoration:none}
+button:hover,.file:hover,select:hover{border-color:var(--green)}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:4px solid #db9200;outline-offset:2px}
+button:disabled{opacity:.38;cursor:default}
+[aria-pressed=true],button.strong,.file{background:var(--green);color:white;border-color:var(--green)}
 [hidden]{display:none!important}
-button,a{color:inherit;font:inherit;touch-action:manipulation}
-a{text-underline-offset:.25em}
-button{border:1px solid var(--rule);border-radius:.42em;background:transparent;cursor:pointer;padding:.5em .88em;font-weight:600}
-button:hover:not(:disabled),button[aria-pressed=true]{background:#153c46;border-color:var(--sea);color:var(--sea)}
-button:disabled{opacity:.42;cursor:default}
-:focus-visible{outline:.15em solid var(--gold);outline-offset:.14em}
-button.go{background:var(--sea);color:#062029;border-color:var(--sea)}
-h1,h2,p,figure{margin:0}
-h1,h2{line-height:1.06;font-weight:740;letter-spacing:-.045em;text-wrap:balance}
-h1{font-size:clamp(46px,6.55vw,128px)}
-h2{font-size:clamp(32px,3.8vw,84px)}
-em{font-style:normal;color:var(--sea)}
-code{font-family:var(--mono);color:var(--sea)}
-.shell{display:flex;flex-direction:column;max-width:2100px;width:91%;min-height:100vh;min-height:100svh;margin:auto}
-header,footer,.controls,.legend,.actions,.switch{display:flex;align-items:center;gap:.75em}
-header,footer{justify-content:space-between;font-size:.82em}
-header{padding:1.25em 0;border-bottom:1px solid var(--rule)}
-header strong{display:flex;align-items:center;gap:.8em}
-header b{color:var(--sea);font:700 .95em var(--mono);letter-spacing:.08em;border-right:1px solid var(--rule);padding-right:.8em}
-header a,footer span,.muted,figcaption,.note{color:var(--muted)}
-footer{border-top:1px solid var(--rule);padding:1em 0 1.25em}
-footer nav{display:flex;gap:.5em}
-footer nav button[aria-current=true]{color:var(--sea);border-color:var(--sea)}
-main{flex:1;display:grid;align-items:center}
-section{padding:2.2vw .8vw}
-.eyebrow{font:700 .79em/1.35 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--gold);margin-bottom:1.1em}
-.hero{display:grid;grid-template-columns:1.06fr .94fr;gap:4vw;align-items:center}
-.lead{max-width:28em;font-size:1.3em;line-height:1.32;margin-top:1em;text-wrap:pretty}
-figure{padding:1.1em 0 .5em}
-.legend{justify-content:flex-end;font-size:.83em;gap:1.3em}
-.legend i{display:inline-block;vertical-align:middle;border:2px solid var(--ink);width:.75em;height:.75em;border-radius:50%;margin-right:.45em}
-.legend span:last-child i{background:var(--ink)}
-svg{display:block;width:100%;height:auto}
-figcaption{font-size:.83em;text-align:center}
-.votes{display:grid;grid-template-columns:1fr 1fr;gap:.75em;margin:1.25em 0}
-.votes button{display:flex;align-items:center;text-align:left;gap:.8em;font-size:1.15em;padding:.74em .92em;background:var(--panel)}
-.votes code{color:inherit;margin-right:-.44em}
-.votes b{font:700 1em var(--mono);color:var(--gold)}
-.votes button.correct{border-color:var(--sea);background:#103e3c}
-.votes button.correct::after{content:"✓";margin-left:auto;color:var(--sea)}
-.prompt{color:var(--muted);margin-top:.75em}
-.actions{flex-wrap:wrap;font-size:.9em}
-.feedback{margin-top:1em;min-height:2.9em}
-.route{display:flex;align-items:center;justify-content:space-between;gap:1em}
-.switch{font-size:.86em}
-.path{display:grid;grid-template-columns:1fr .26fr 1.12fr .26fr 1.1fr .26fr 1.35fr;align-items:stretch;margin:1.6em 0 1.35em}
-.step{border-top:3px solid var(--sea);background:var(--panel);padding:1em .9em;line-height:1.35}
-.step span{color:var(--muted);font: .8em var(--mono)}
-.step h3{font-size:1.16em;margin:.4em 0}
-.step p{font-size:.93em;color:var(--muted)}
-.step:last-child{border-color:var(--gold)}
-.step:last-child h3{font:700 1.01em/1.6 var(--mono);letter-spacing:-.04em;color:var(--gold)}
-.arrow{align-self:center;text-align:center;font-size:1.6em;color:var(--sea)}
-.direct .step:first-child,.direct .arrow:nth-child(2){border-color:var(--rule);background:none;color:var(--muted)}
-.return{border-left:3px solid var(--gold);padding-left:1em;font-size:1.09em;line-height:1.4}
-.note{font-size:.9em;margin-top:1em}
-@media screen and (max-width:850px) and (orientation:portrait), screen and (max-width:710px){
- .shell{width:90%}header,footer,.route{flex-wrap:wrap}header{gap:.55em}header strong{font-size:.97em}
- section{padding:1.55em 0}.hero,.votes,.path{grid-template-columns:minmax(0,1fr)}.hero{gap:.65em}
- h1{font-size:clamp(36px,10vw,68px)}h2{font-size:2em}.lead{font-size:1.12em}
- .votes button{font-size:1em}.votes code{font-size:.97em}.path{margin:1.1em 0}.arrow{line-height:1.08;transform:rotate(90deg)}
- .step{padding:.65em 1em}.step h3{margin:.15em 0}.route{align-items:flex-start}.controls{gap:.5em}
- footer nav{width:100%}footer .hint{display:none}footer{justify-content:center}
+header,footer{display:flex;align-items:center;gap:1em;font-size:clamp(14px,1.18vw,20px);padding:0 4vw}
+header{background:var(--ink);color:white;min-height:3.7em}
+header b{letter-spacing:.08em;color:#a6f0d9}
+header select{background:transparent;border:0;color:white;padding:.45em .1em;max-width:46vw}option{color:var(--ink)}
+header a,header button{color:#fff;background:transparent;border-color:#69818a;text-underline-offset:.25em}
+.push{margin-left:auto}
+footer{min-height:4em;border-top:1px solid var(--line);background:var(--paper)}
+footer button{font-weight:bold}
+#bar{height:5px;background:#49c1a7}
+#app{min-height:100svh;display:flex;flex-direction:column}
+main{display:flex;flex:1}
+section{margin:auto;width:min(88vw,54em);padding:1.05em 0;display:flex;flex-direction:column;gap:.8em}
+.tag,small,label{color:var(--green);font-weight:bold;text-transform:uppercase;letter-spacing:.1em;font-size:.62em}
+h1,h2,h3,p,blockquote{margin:0}
+h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:normal;letter-spacing:-.035em;text-wrap:balance;line-height:1.05}
+h1{font-size:2.88em;max-width:15em}
+h2{font-size:2.05em}
+h3{font-size:1.18em;line-height:1.17}
+p{max-width:66ch;text-wrap:pretty}
+em{font-style:normal;color:var(--green)}
+.grid,.row{display:flex;align-items:stretch;gap:.75em}
+.grid>*{flex:1;min-width:0}
+.row{align-items:center;flex-wrap:wrap;gap:.5em}
+.card,blockquote,.reveal,.note{padding:.9em 1em;border:1px solid var(--line);background:white;border-radius:.5em}
+.card{display:flex;flex-direction:column;gap:.34em}
+.card p,.small,.note{font-size:.87em}
+.card p,.small{color:var(--sub)}
+.focus,.reveal{background:var(--tint);border-color:transparent}
+blockquote{font:1.35em/1.26 Georgia,serif;border-left:.18em solid var(--green);border-radius:0 .45em .45em 0}
+.ask{border-top:1px solid var(--line);padding-top:.72em;font-weight:bold}
+.ask:before{content:"↳ ";color:var(--green)}
+.num{font:bold 1.78em/1.1 Arial,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+code{font:.88em/1.36 'Consolas','Liberation Mono',monospace;color:var(--green);overflow-wrap:anywhere}
+.code{background:var(--ink);color:#fff;padding:.84em 1.15em;border-radius:.45em;display:block}
+.code em{color:#93eed6}
+.code .indent{display:block;margin-left:2em}
+.row button,.row .file{font-size:.85em}
+.flow{padding:0;display:grid;grid-template-columns:1fr 1fr;gap:1.3em;border:0;background:transparent}
+.flow .card{position:relative}
+.flow .card:nth-child(1)::after{content:"⇄";font-size:1.1em;position:absolute;top:40%;right:-1.12em;color:var(--green)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:.39em .68em;border-bottom:1px solid var(--line)}
+th{font-size:.76em;color:var(--sub)}
+td:last-child{font-weight:bold;color:var(--green)}
+.answer{padding:.72em 1em;border-left:.18em solid var(--green);background:var(--tint);font-size:.92em}
+.bands{display:grid;grid-template-columns:2em auto 4.4em;align-items:center;gap:.5em}
+.track{background:#dee5e5;height:1.12em;border-radius:.18em}
+.track span{display:block;height:100%;background:var(--green);border-radius:inherit}
+.track.b span{background:var(--blue)}
+#pickers button{text-align:left}
+#pickers button[aria-pressed=true] small,#pickers button[aria-pressed=true] p{color:white}
+#pickers button{font-size:1em}
+@media(max-width:760px),(max-aspect-ratio:9/10){
+ body{font-size:18px}.grid{flex-direction:column}.flow{grid-template-columns:1fr}.flow .card:first-child::after{display:none}
+ h1{font-size:2.12em}h2{font-size:1.75em}.row button{font-size:.93em}
+ header,footer{gap:.54em;flex-wrap:wrap;padding:.6em 4vw}header b{font-size:.95em}header select{max-width:50vw}
+ header a,#wide,.hideSmall{display:none}section{width:91vw;gap:.95em}
+ td,th{padding:.4em .32em}#checkpoints{font-size:.78em}
+ footer{position:sticky;bottom:0;z-index:2}#count{margin-right:auto}footer button{padding:.45em .8em}
 }
-@media screen and (max-height:610px) and (min-width:851px){body{font-size:15px}section{padding:1em 0}header,footer{padding:.7em 0}.hero svg{max-height:55vh}h1{font-size:5.7vw}h2{font-size:3.35vw}}
 @media print{
- @page{size:13.333in 7.5in;margin:0}
- html,body{background:var(--bg);print-color-adjust:exact;-webkit-print-color-adjust:exact}
- .shell,main{display:block;width:100%}header,footer,.actions,.switch{display:none}
- main section,main section[hidden]{display:flex!important;flex-direction:column;justify-content:center;break-after:page;width:100%;height:7.48in;padding:5vw}
- main section.hero,main section.hero[hidden]{display:grid!important}
- section:last-child{break-after:auto}body{font-size:20px}h1{font-size:74px}h2{font-size:45px}.hero svg{max-height:390px}.feedback{visibility:hidden}
+ @page{size:landscape;margin:12mm}body{font-size:16pt}header,footer,#bar,button:not(.card),.file{display:none}
+ #app,main{display:block}section,section[hidden]{display:flex!important;break-after:page;width:100%;padding-top:1em}
+ section:last-child{break-after:auto}*{print-color-adjust:exact}
 }
-</style>
-</head>
-<body>
-<div class="shell">
-<header><strong><b>DAY 03</b> Research Data Analyst</strong><a href="index.html#day3">Learning portal</a></header>
+.source{font:600 .83em/1.4 Consolas,monospace;color:var(--green);overflow-wrap:anywhere}
+.code{display:grid;gap:.24em;line-height:1.25;font-size:.82em}
+.line{display:flex;align-items:baseline;gap:1.1em}
+.line span{white-space:pre-wrap;overflow-wrap:anywhere}
+.line i{color:#a2c1c8;min-width:2.2em;font-size:.78em;font-style:normal;text-align:right;user-select:none}
+.folders td:first-child{color:var(--green);font-family:Consolas,monospace}
+.folders td:last-child{color:var(--ink);font-weight:normal}
+.folders{font-size:.9em}
+#quiz .choice{display:flex;text-align:left;gap:1em;align-items:center;padding:.55em .8em}
+.choice b{font-size:.8em;border:1px solid;border-radius:50%;width:1.8em;line-height:1.65;text-align:center;flex-shrink:0}
+#quiz .choice[aria-pressed=true]{background:var(--ink)}
+#quiz .choice.match{background:#d3efe1;color:#065546;border:2px solid var(--green)}
+#answers{display:grid;gap:.45em;font-size:.94em}
+#quiz .choice[disabled]{opacity:1}
+#quiz #feedback{font-size:.87em}
+#quiz h2{font-size:1.67em}
+p.tag{max-width:none}#pickers .card[aria-pressed=true]{color:white;background:var(--green)}#project .card{padding:.63em .8em;gap:.12em}
+#project .card strong{font-size:.95em}
+#project{gap:.65em}
+#project p{font-size:.9em}
+#project .tag{font-size:.62em}
+#project .small{font-size:.77em}
+#project .answer{font-size:.82em}
+#quizToggle{background:#fbe9b7;border-color:#d4b662}
+#quizToggle[aria-expanded=true]{background:white}
+#quizToggle:disabled{display:none}
+@media(max-width:760px){.code{font-size:.78em;padding:.72em}.line{gap:.5em}#quizToggle{order:-1}footer{gap:.4em}#count{font-size:.9em}footer button{padding:.45em .6em}#project .card{padding:.52em}#quiz h2{font-size:1.4em}.folders{font-size:.8em}.folders td:first-child{overflow-wrap:anywhere}}
+@media print{#quiz{display:none!important}.card[hidden],.code[hidden]{display:none!important}#project .card{display:flex}}
+</style></head>
+<body><div id="app">
+<header><b>DAY 3</b><select id="jump" aria-label="Go to slide"></select>
+<a class="push" href="index.html#day3" id="portal">Workshop</a>
+<button id="wide">Full screen</button></header><div id="bar"></div>
 <main>
-<section id="opening" class="hero" aria-labelledby="title">
-<div><p class="eyebrow">MCP workshop &nbsp; / &nbsp; Live in VS Code</p>
-<h1 id="title">From Magic<br>to <em>Mechanism</em></h1>
-<p class="lead">Which group gained more on average, and by how many score points?</p>
-<p class="prompt">What would convince you that the agent used these data?</p></div>
-<figure>
-<div class="legend"><span><i></i>Pre-test</span><span><i></i>Post-test</span></div>
-<svg viewBox="0 0 488 382" role="img" aria-labelledby="plot-title plot-desc">
-<title id="plot-title">Paired scores by group</title>
-<desc id="plot-desc">A scores change from 45 to 68, 52 to 75, 48 to 70, 60 to 81 and 55 to 76. B scores change from 47 to 55, 53 to 59, 50 to 62, 58 to 65 and 52 to 58.</desc>
-<g fill="#b6cad9" font-size="16" text-anchor="middle">
-<text x="90" y="35">40</text><text x="174" y="35">50</text><text x="258" y="35">60</text><text x="342" y="35">70</text><text x="426" y="35">80</text>
-</g>
-<path stroke="#345063" stroke-dasharray="4 5" d="M90 46V355M174 46V355M258 46V355M342 46V355M426 46V355"/>
-<path stroke="#345063" d="M10 199H470"/>
-<g font-size="32" font-weight="700"><text x="24" y="131" fill="#79edd5">A</text><text x="24" y="295" fill="#ffcf8b">B</text></g>
-<!-- Paired synthetic scores from Research CP0, one row per record. -->
-<g stroke="#79edd5" stroke-width="3" fill="#79edd5"><path d="M132 65H325.2"/><circle cx="132" cy="65" r="6" fill="#071521"/><circle cx="325.2" cy="65" r="6"/></g>
-<g stroke="#79edd5" stroke-width="3" fill="#79edd5"><path d="M190.8 93H384"/><circle cx="190.8" cy="93" r="6" fill="#071521"/><circle cx="384" cy="93" r="6"/></g>
-<g stroke="#79edd5" stroke-width="3" fill="#79edd5"><path d="M157.2 121H342"/><circle cx="157.2" cy="121" r="6" fill="#071521"/><circle cx="342" cy="121" r="6"/></g>
-<g stroke="#79edd5" stroke-width="3" fill="#79edd5"><path d="M258 149H434.4"/><circle cx="258" cy="149" r="6" fill="#071521"/><circle cx="434.4" cy="149" r="6"/></g>
-<g stroke="#79edd5" stroke-width="3" fill="#79edd5"><path d="M216 177H392.4"/><circle cx="216" cy="177" r="6" fill="#071521"/><circle cx="392.4" cy="177" r="6"/></g>
-<g stroke="#ffcf8b" stroke-width="3" fill="#ffcf8b"><path d="M148.8 229H216"/><circle cx="148.8" cy="229" r="6" fill="#071521"/><circle cx="216" cy="229" r="6"/></g>
-<g stroke="#ffcf8b" stroke-width="3" fill="#ffcf8b"><path d="M199.2 257H249.6"/><circle cx="199.2" cy="257" r="6" fill="#071521"/><circle cx="249.6" cy="257" r="6"/></g>
-<g stroke="#ffcf8b" stroke-width="3" fill="#ffcf8b"><path d="M174 285H274.8"/><circle cx="174" cy="285" r="6" fill="#071521"/><circle cx="274.8" cy="285" r="6"/></g>
-<g stroke="#ffcf8b" stroke-width="3" fill="#ffcf8b"><path d="M241.2 313H300"/><circle cx="241.2" cy="313" r="6" fill="#071521"/><circle cx="300" cy="313" r="6"/></g>
-<g stroke="#ffcf8b" stroke-width="3" fill="#ffcf8b"><path d="M190.8 341H241.2"/><circle cx="190.8" cy="341" r="6" fill="#071521"/><circle cx="241.2" cy="341" r="6"/></g>
-</svg>
-<figcaption>10 synthetic records · Scores in points</figcaption>
-</figure>
+<section id="opening" data-name="Local repository">
+<p class="tag">VS Code · File → Open Folder… · Marry-Cristmas-Project</p><h2>Where is the Day 3 code?</h2>
+<table class="folders"><tbody>
+<tr><td>build/day3/</td><td>Working copies of CP0 and CP4, including the data</td></tr>
+<tr><td>day3/</td><td>The server launcher, the agent and the task menu logic</td></tr>
+<tr><td>app/</td><td>The code that handles the model’s requests</td></tr>
+<tr><td>.vscode/</td><td>The commands you see in Run Task…</td></tr>
+</tbody></table>
+<div class="answer"><b>D3 0 Setup</b> creates the working copies locally. A fresh download may have no build folder yet.</div><p class="small">The source templates are in starters/. The preparation script uses them to build the examples.</p>
 </section>
-<section id="poll" aria-labelledby="vote-title">
-<p class="eyebrow">Vote &nbsp; / &nbsp; Direct MCP check</p>
-<h2 id="vote-title">Which part of the code subtracts the two mean gains?</h2>
-<p class="prompt">Pick one answer privately. Send your letter in the meeting chat on cue.</p>
-<div class="votes" role="group" aria-label="Your local choice">
-<button data-choice="A" aria-pressed="false"><b>A</b> The language model</button>
-<button data-choice="B" aria-pressed="false"><b>B</b> The agent’s MCP client</button>
-<button data-choice="C" aria-pressed="false"><b>C</b> The server’s tool wrapper</button>
-<button data-choice="D" aria-pressed="false"><b>D</b> <code>compare_groups</code> in Python</button>
-</div>
-<div class="actions"><button id="reveal" aria-expanded="false" aria-controls="feedback">Reveal answer</button><button id="reset">Reset</button><span class="muted" id="choice">Selections stay on this device.</span></div>
-<p class="feedback" id="feedback" aria-live="polite"></p>
+
+<section id="plain" data-name="CP0 · Python">
+<p class="tag">build/day3/CP0/ · Research</p><h2>CP0 runs the calculation directly.</h2><p class="source">data/research_data.csv &nbsp; → &nbsp; functions.py</p><code class="code"><span class="line"><i>78</i><span>def compare_groups(group_a: str, group_b: str) -&gt; dict:</span></span><span class="line"><i>82</i><span>records = load_records()</span></span><span class="line"><i>83</i><span>a = _learning_gain(group_a, records)</span></span><span class="line"><i>84</i><span>b = _learning_gain(group_b, records)</span></span><span class="line"><i>90</i><span><em>&quot;difference&quot;: round(a[&quot;mean_gain&quot;] - b[&quot;mean_gain&quot;], 2),</em></span></span><span class="line"><i>97</i><span><em>print(compare_groups(&quot;A&quot;, &quot;B&quot;))</em></span></span></code><p>The last line asks for A first and B second. The function reads ten synthetic records and returns both gains and their difference.</p><p class="small">The numbers on the left are lines in the file. Only selected lines are shown.</p>
 </section>
-<section id="trace" aria-labelledby="trace-title">
-<p class="eyebrow">Follow the evidence &nbsp; / &nbsp; CP4</p>
-<div class="route"><h2 id="trace-title">Where does 14.2 come from?</h2>
-<div class="switch" role="group" aria-label="Example request path">
-<button id="model" aria-pressed="true">With model</button><button id="direct" aria-pressed="false">Direct · d</button>
-</div></div>
-<div class="path" id="path">
-<div class="step"><span id="modelLabel">Model</span><h3 id="modelTitle">Proposes</h3><p id="modelText">Requests a tool and supplies arguments.</p></div>
-<div class="arrow" aria-hidden="true">→</div>
-<div class="step"><span>Agent · T2</span><h3>MCP client</h3><p id="agentText">Lists tools, checks the request and sends it.</p></div>
-<div class="arrow" aria-hidden="true">→</div>
-<div class="step"><span>Server · T1</span><h3>CP4 wrapper</h3><p>Passes A and B to the registered Python function.</p></div>
-<div class="arrow" aria-hidden="true">→</div>
-<div class="step"><span>functions.py</span><h3>compare_groups</h3><p>Reads the CSV and computes the difference.</p></div>
-</div>
-<p class="return"><strong>22.0 − 7.8 = 14.2 score points.</strong> <span id="returnText">The result goes back through the server and agent to the model for its answer.</span></p>
-<p class="note" id="evidence">Example after discovery. Match <code>message.tool_calls</code> to <code>tools/call</code> and the server result. A model can choose another route.</p>
+
+<section id="compare" data-name="CP0 and CP4">
+<p class="tag">Explorer · Select for Compare → Compare with Selected</p><h2>What changes between CP0 and CP4?</h2>
+<div class="grid"><div class="card"><small>CP0 · Direct</small><h3>functions.py</h3><p>The script calls the comparison with A and B. The data live in the CP0 folder.</p></div>
+<div class="card focus"><small>CP4 · Through a server</small><h3>functions.py + server.py</h3><p>The same function can receive the groups from an agent. The server reads the copy in CP4.</p></div></div>
+<div class="answer">Compare the two <b>functions.py</b> files. Then open <b>CP4/server.py</b> to see what was added.</div><p class="small">In between, CP1 exposes records, CP2 adds one group’s gain and CP3 adds comparison. CP4 keeps all three tools.</p>
 </section>
-</main>
-<footer>
-<nav aria-label="Slides"><button data-slide="0">1 · Intro</button><button data-slide="1">2 · Vote</button><button data-slide="2">3 · Trace</button></nav>
-<span class="hint" id="status" aria-live="polite">Use ← → to navigate</span>
-<div class="controls"><button id="full">Full screen</button><button id="prev">Back</button><button class="go" id="next">Next →</button></div>
-</footer>
-</div>
-<script>
-const byId = id => document.getElementById(id);
-const slides = [...document.querySelectorAll('main section')];
-const nav = [...document.querySelectorAll('[data-slide]')];
-let page = 0;
-function show(index) {
-  page = Math.max(0, Math.min(index, slides.length - 1));
-  slides.forEach((slide, i) => { slide.hidden = i !== page; });
-  nav.forEach((button, i) => button.setAttribute('aria-current', String(i === page)));
-  byId('prev').disabled = page === 0;
-  byId('next').disabled = page === slides.length - 1;
-  byId('status').textContent = (page + 1) + ' / 3  ·  ← →';
-  window.scrollTo(0, 0);
+
+<section id="wrapper" data-name="CP4 · Tool code">
+<p class="tag">build/day3/CP4/server.py</p><h2>How is the comparison made available?</h2><code class="code"><span class="line"><i>9</i><span>mcp = MCPServer(&quot;Research Data Analyst&quot;)</span></span><span class="line"><i>29</i><span><em>@mcp.tool(structured_output=True)</em></span></span><span class="line"><i>30</i><span>def compare_groups(group_a: str, group_b: str) -&gt; GroupComparison:</span></span><span class="line"><i>31</i><span>&quot;&quot;&quot;Compare distinct groups, first minus second.&quot;&quot;&quot;</span></span><span class="line"><i>33</i><span><em>    return functions.compare_groups(group_a, group_b)</em></span></span></code><div class="grid"><div class="card"><small>Line 29 · Register</small><p>The decorator adds this function to the tools the agent can discover.</p></div><div class="card"><small>Line 33 · Run</small><p>The wrapper passes both groups to the existing Python calculation.</p></div></div>
+</section>
+
+<section id="launch" data-name="Two server files">
+<p class="tag">Day 3 · Server launcher</p><h2>Why are there two server.py files?</h2><p class="source">build/day3/CP4/server.py</p><p>Registers the three research tools. Each one calls a function in CP4/functions.py.</p><p class="source">day3/server.py</p><code class="code"><span class="line"><i>48</i><span>namespace = runpy.run_path(str(folder / &quot;server.py&quot;))</span></span><span class="line"><i>51</i><span>server = namespace[&quot;mcp&quot;]</span></span><span class="line"><i>66</i><span><em>server = load_cp4(LAB / &quot;CP4&quot;)</em></span></span><span class="line"><i>80</i><span>uvicorn.Server(config).run(sockets=[sock])</span></span></code><p>The launcher loads the CP4 server object and keeps it available to a separate agent on this computer.</p><p class="small">Run D3 1 Server once. The CP4 file is loaded automatically.</p>
+</section>
+
+<section id="agent" data-name="Agent code">
+<p class="tag">day3/agent.py · app/model_chat.py</p><h2>Where is the tool chosen and called?</h2><div class="row"><button data-view="agentView" data-idx="0" aria-pressed="true">1 · Question</button><button data-view="agentView" data-idx="1" aria-pressed="false">2 · Model and call</button></div><div class="view agentView"><code class="code"><span class="line"><i>30</i><span><em>QUESTION = comparison(&quot;A&quot;, &quot;B&quot;)</em></span></span><span class="line"><i>90</i><span><em>report = await model_chat.run_chat(</em></span></span><span class="line"><i>91</i><span>    provider, prompt, with_tools, client_factory=client, transport=&quot;streamable-http&quot;,</span></span><span class="line"><i>92</i><span>    observe=trace, **options,</span></span><span class="line"><i>93</i><span>)</span></span><span class="line"><i>136</i><span><em>print(&quot;Answer:&quot;, report[&quot;answer&quot;])</em></span></span></code><p class="small">day3/agent.py prepares the question, calls the shared conversation code and displays the answer.</p></div><div class="view agentView" hidden><code class="code"><span class="line"><i>74</i><span><em>listed = await client.list_tools()</em></span></span><span class="line"><i>85</i><span>model, message = await providers.complete(provider, messages, definitions, **options)</span></span><span class="line"><i>86</i><span><em>requested = message.get(&quot;tool_calls&quot;, [])</em></span></span><span class="line"><i>137</i><span><em>result = await client.call_tool(name, args)</em></span></span><span class="line"><i>156</i><span>messages.append(tool_message)</span></span></code><p class="small">app/model_chat.py lists the tools, asks the model and checks its proposal. The client calls the selected tool and passes the result back into the conversation.</p></div><p class="small">The question specifies the groups. The model proposes a tool and its inputs.</p>
+</section>
+
+<section id="tasks" data-name="VS Code tasks">
+<p class="tag">.vscode/tasks.json · Terminal → Run Task…</p><h2>What does the menu start?</h2><div class="row"><button data-view="taskView" data-idx="0" aria-pressed="true">D3 1 Server</button><button data-view="taskView" data-idx="1" aria-pressed="false">D3 2 Agent</button><button data-view="taskView" data-idx="2" aria-pressed="false">day3/menu.py</button></div><div class="view taskView"><code class="code"><span class="line"><i>32</i><span><em>&quot;label&quot;: &quot;D3 1 Server&quot;,</em></span></span><span class="line"><i>35</i><span>&quot;args&quot;: [&quot;-m&quot;, &quot;day3.server&quot;],</span></span></code><p class="small">The label appears in VS Code. The arguments start the Python module <b>day3.server</b>.</p></div><div class="view taskView" hidden><code class="code"><span class="line"><i>59</i><span>&quot;label&quot;: &quot;D3 2 Agent&quot;,</span></span><span class="line"><i>62</i><span><em>&quot;args&quot;: [&quot;-m&quot;, &quot;day3.menu&quot;, &quot;${input:agent}&quot;],</em></span></span><span class="line"><i>151</i><span><em>{ &quot;label&quot;: &quot;Ollama / Ask freely&quot;, &quot;value&quot;: &quot;free&quot; },</em></span></span></code><p class="small">The second menu supplies the selected option to <b>day3.menu</b>. Ask freely passes the value <b>free</b>.</p></div><div class="view taskView" hidden><code class="code"><span class="line"><i>27</i><span><em>AGENT[&quot;free&quot;] = (&quot;ollama&quot;, None)</em></span></span><span class="line"><i>78</i><span>provider, key = AGENT[action]</span></span><span class="line"><i>79</i><span><em>args = [&quot;-m&quot;, &quot;day3.agent&quot;, provider]</em></span></span><span class="line"><i>80</i><span>if provider == &quot;direct&quot; or key is None:</span></span><span class="line"><i>81</i><span>    return args</span></span><span class="line"><i>128</i><span>return subprocess.call([str(VENV), *agent_args(action)], cwd=ROOT)</span></span></code><p class="small">The menu resolves the provider and starts <b>day3.agent</b>. The free option leaves the question open for you to type.</p></div><p class="small">The menu belongs to this project. You can start both programs without typing a command.</p>
+</section>
+
+<section id="demo" data-name="Practical demonstration">
+<p class="tag">VS Code · Terminal → Run Task…</p><h2>Run the same comparison two ways.</h2><table class="folders"><tbody><tr><td>1 · D3 3 Lab</td><td>CP0 / Calculate · Read the direct Python result.</td></tr>
+<tr><td>2 · D3 1 Server</td><td>Start CP4. Leave this terminal open.</td></tr>
+<tr><td>3 · D3 2 Agent</td><td>Ollama / Ask freely · Press Enter for A minus B.</td></tr></tbody></table>
+<blockquote>“Compare mean learning gains. First group: A. Second group: B. Report both gains and the signed difference in score points.”</blockquote><p class="small">In the agent terminal, follow the question. In the server terminal, look for the tool name and result.</p>
+</section>
+
+<section id="result" data-name="Reading the result">
+<p class="tag">Original synthetic data · Worked example</p><h2>What did the server return?</h2><div class="row"><button data-view="resultView" data-idx="0" aria-pressed="true">Compare A and B</button><button data-view="resultView" data-idx="1" aria-pressed="false">Ask about B only</button><button data-view="resultView" data-idx="2" aria-pressed="false">Show records for A</button></div><div class="view resultView"><div class="answer"><code>compare_groups("A", "B")</code><p>A gained 22.0 points. B gained 7.8. The difference is <b>+14.2 points</b>.</p></div></div><div class="view resultView" hidden><div class="answer"><code>calculate_learning_gain("B")</code><p>“What is the mean learning gain for group B in score points?”<br>Group B gained <b>7.8 points</b> on average.</p></div></div><div class="view resultView" hidden><div class="answer"><code>get_group_data("A")</code><p>“Show the records for group A.”<br>There are <b>five records</b>. The first goes from 45 to 68.</p></div></div><p>Find the selected name in the actual server terminal. Which part of the answer came back from Python?</p><p class="small">These are prepared examples. Use the live output to identify the call that actually ran.</p>
+</section>
+
+<section id="questions" data-name="Questions">
+<p class="tag">Discussion · Back to the files</p><h2>What would you like to see again?</h2><div class="grid"><div class="card"><small>Server</small><h3>Which file reads the data?</h3><p>CP4/functions.py</p></div>
+<div class="card"><small>Agent</small><h3>Where does the tool name come from?</h3><p>app/model_chat.py</p></div>
+<div class="card"><small>VS Code</small><h3>Where can I change a menu entry?</h3><p>.vscode/tasks.json</p></div></div>
+<div class="row"><button data-go="3">CP4 code</button><button data-go="5">Agent code</button><button data-go="6">Menu code</button></div><p class="small">Use the slide menu to return to Questions.</p>
+</section>
+
+<section id="project" data-name="Day 4 assignment">
+<p class="tag">Day 4 · Build &nbsp; / &nbsp; Day 5 · Demonstrate</p><h2>Build your own MCP server and agent.</h2><div class="grid" id="pickers">
+<button class="card" data-case="0" aria-pressed="true"><small>01 · Research</small><strong>Compare groups</strong></button>
+<button class="card" data-case="1" aria-pressed="false"><small>02 · Literature</small><strong>Find references</strong></button>
+<button class="card" data-case="2" aria-pressed="false"><small>03 · Planner</small><strong>Estimate time</strong></button></div>
+<div id="idea" class="answer"></div>
+<p><b>Day 4.</b> Choose one CP4 starter. Change the synthetic data or calculation and describe the tool in server.py. Adapt the role and question in agent.py.</p>
+<p><b>Day 5.</b> Show your changes, run your agent, point to the tool it chose and explain the result. Allow about 90 seconds.</p>
+<div class="row" id="files"><a class="file" id="kit" href="starter-lab.html#research">Open Research starter</a><p class="small" id="fileTip">Choose CP4 · Server + agent. Open START-HERE.md.</p></div>
+</section>
+<section id="quiz" hidden>
+<p id="qLabel" class="tag"></p><h2 id="qTitle"></h2><div id="answers"></div>
+<div class="row"><button id="reveal" class="strong" aria-expanded="false">Show answer</button><button id="reset">Try again</button><span class="small" id="local">Choose here or type A, B or C in the meeting chat.</span></div>
+<div class="answer" id="feedback" aria-live="polite" hidden></div>
+</section></main>
+<footer><span id="count" aria-live="polite"></span><button id="quizToggle" aria-expanded="false">Question</button><button class="push" id="prev">← Back</button><button id="next">Next →</button></footer>
+</div><script>
+const $=id=>document.getElementById(id);
+const all=s=>Array.from(document.querySelectorAll(s));
+const pages=all('main section[data-name]');
+let index=0;
+pages.forEach((s,i)=>$('jump').add(new Option(String(i+1).padStart(2,'0')+' · '+s.dataset.name,i)));
+function go(n){
+  index=Math.max(0,Math.min(pages.length-1,n));
+  pages.forEach((s,i)=>s.hidden=i!==index);
+  $('jump').value=String(index);
+  $('count').textContent=(index+1)+' / '+pages.length;
+  $('bar').style.width=(100*(index+1)/pages.length)+'%';
+  $('prev').disabled=!index;
+  $('next').disabled=index===pages.length-1;
+  closeQuiz();
+  window.scrollTo(0,0);
 }
-nav.forEach((button, i) => button.onclick = () => show(i));
-byId('prev').onclick = () => show(page - 1);
-byId('next').onclick = () => show(page + 1);
-document.addEventListener('keydown', event => {
-  if (event.ctrlKey || event.altKey || event.metaKey) return;
-  const keys = {ArrowLeft:page-1, ArrowRight:page+1, Home:0, End:2, '1':0, '2':1, '3':2};
-  if (Object.hasOwn(keys, event.key)) { event.preventDefault(); show(keys[event.key]); }
-});
-byId('full').hidden = !document.fullscreenEnabled;
-byId('full').onclick = async () => {
-  try {
-    if (document.fullscreenElement) await document.exitFullscreen();
-    else await document.documentElement.requestFullscreen();
-  } catch { byId('full').textContent = 'Use F11'; }
+$('prev').onclick=()=>go(index-1);
+$('next').onclick=()=>go(index+1);
+$('jump').onchange=()=>go(+$('jump').value);
+$('wide').onclick=async()=>{
+  try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}
+  catch{$('wide').textContent='Use F11'}
 };
-document.addEventListener('fullscreenchange', () => {
-  byId('full').textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen';
+document.addEventListener('fullscreenchange',()=>$('wide').textContent=document.fullscreenElement?'Exit full screen':'Full screen');
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+  const keys={Home:0,End:pages.length-1,ArrowRight:index+1,ArrowLeft:index-1,PageDown:index+1,PageUp:index-1};
+  if(Object.hasOwn(keys,e.key)){e.preventDefault();go(keys[e.key])}
 });
-const choices = [...document.querySelectorAll('[data-choice]')];
-function answer(open) {
-  byId('reveal').setAttribute('aria-expanded', String(open));
-  byId('reveal').textContent = open ? 'Hide answer' : 'Reveal answer';
-  choices[3].classList.toggle('correct', open);
-  byId('feedback').textContent = open ? 'D. In functions.py, compare_groups subtracts the second mean gain from the first. The CP4 wrapper calls that function.' : '';
+const quizzes={"0": ["Which folder contains the local working copies after setup?", ["day3/", "build/day3/", "app/"], 1, "D3 0 Setup builds the working copies under build/day3/. The day3 folder holds the programs used to run them."], "2": ["You change a score in CP0 only. What will the running CP4 server read?", ["The edited CP0 file", "Both files together", "Its own CP4 file"], 2, "The two folders contain separate copies. The live server reads build/day3/CP4/data/research_data.csv."], "4": ["Which file defines the three tools used by the live server?", ["build/day3/CP4/server.py", "day3/server.py", ".vscode/tasks.json"], 0, "The CP4 file registers the tools. The Day 3 launcher loads that server and keeps it running."], "5": ["Which line actually sends the tool request to the MCP server?", ["listed = await client.list_tools()", "result = await client.call_tool(name, args)", "requested = message.get(\"tool_calls\", [])"], 1, "list_tools discovers the options. The model proposes a call. The client executes the proposal through call_tool."], "6": ["Where would you rename “D3 1 Server” in the VS Code menu?", ["The question in day3/agent.py", "The function in CP4/functions.py", "The label in .vscode/tasks.json"], 2, "The label controls what you see in Run Task. The arguments determine which Python module starts."], "8": ["The agent asks only for B’s mean gain. Which tool best fits?", ["calculate_learning_gain", "get_group_data", "compare_groups"], 0, "One group and one mean gain require only calculate_learning_gain with B. In the original file the result is 7.8 points."]};
+let selected=-1;
+function closeQuiz(){
+  $('quiz').hidden=true;
+  $('quizToggle').disabled=!quizzes[index];
+  $('quizToggle').setAttribute('aria-expanded','false');
+  $('quizToggle').textContent='Question';
 }
-function pick(letter) {
-  choices.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.choice === letter)));
-  byId('choice').textContent = letter ? 'Your choice: ' + letter + ' · local only' : 'Selections stay on this device.';
+function showQuiz(){
+  const [title,options]=quizzes[index];
+  selected=-1;
+  pages[index].hidden=true;
+  $('quiz').hidden=false;
+  $('quizToggle').textContent='Back to slide';
+  $('quizToggle').setAttribute('aria-expanded','true');
+  $('qLabel').textContent='Question '+(Object.keys(quizzes).indexOf(String(index))+1)+' of 6 · '+pages[index].dataset.name;
+  $('qTitle').textContent=title;
+  $('feedback').textContent='';$('feedback').hidden=true;
+  $('reveal').disabled=false;$('reveal').setAttribute('aria-expanded','false');
+  $('local').textContent='Choose on this device or type A, B or C in the meeting chat.';
+  $('answers').replaceChildren();
+  options.forEach((option,k)=>{
+    const btn=document.createElement('button');
+    btn.className='choice';
+    const a=document.createElement('b');
+    a.textContent='ABC'[k];
+    const text=document.createElement('span');
+    text.textContent=option;
+    btn.append(a,text);btn.setAttribute('aria-pressed','false');
+    btn.onclick=()=>{
+      selected=k;
+      setPressed('.choice',btn);
+      $('local').textContent='Your choice stays on this device.';
+    };
+    $('answers').append(btn);
+  });
+  window.scrollTo(0,0);
 }
-choices.forEach(button => button.onclick = () => pick(button.dataset.choice));
-byId('reveal').onclick = () => answer(byId('reveal').getAttribute('aria-expanded') !== 'true');
-byId('reset').onclick = () => { pick(''); answer(false); };
-function trace(direct) {
-  byId('path').classList.toggle('direct', direct);
-  byId('direct').setAttribute('aria-pressed', String(direct));
-  byId('model').setAttribute('aria-pressed', String(!direct));
-  document.querySelector('.arrow').textContent = direct ? '' : '→';
-  byId('modelTitle').textContent = direct ? 'Bypassed' : 'Proposes';
-  byId('modelText').textContent = direct ? 'No model request or generated answer.' : 'Requests a tool and supplies arguments.';
-  byId('agentText').textContent = direct ? 'Lists tools and sends the fixed A, B request.' : 'Lists tools, checks the request and sends it.';
-  byId('returnText').textContent = direct ? 'The server returns the fields to the agent, which prints them in T2.' : 'The result goes back through the server and agent to the model for its answer.';
-  byId('evidence').textContent = direct ? 'Look for tools/call and [CP4] in T1, then [result] in T2. What would change if we switched A and B?' : 'Example after discovery. Match message.tool_calls to tools/call and the server result. A model can choose another route.';
+$('reset').onclick=showQuiz;
+$('quizToggle').onclick=()=>{if($('quiz').hidden)showQuiz();else go(index)};
+$('reveal').onclick=()=>{
+  const [,options,right,explanation]=quizzes[index];
+  all('.choice').forEach((b,k)=>{b.disabled=true;b.classList.toggle('match',k===right)});
+  $('feedback').textContent=(selected<0?'':selected===right?'Correct. ':'You chose '+'ABC'[selected]+'. ')+'Answer '+'ABC'[right]+'. '+explanation;
+  $('feedback').hidden=false;
+  $('local').textContent='';
+  $('reveal').disabled=true;$('reveal').setAttribute('aria-expanded','true');
+};
+function setPressed(selector,active){all(selector).forEach(b=>b.setAttribute('aria-pressed',String(b===active)))}
+all('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
+all('[data-view]').forEach(b=>b.onclick=()=>{
+  const group=b.dataset.view;
+  setPressed('[data-view="'+group+'"]',b);
+  all('.'+group).forEach((box,k)=>box.hidden=k!==+b.dataset.idx);
+});
+const starters=[
+  ['Research','Example · Compare the gains of two groups after a course redesign.'],
+  ['Literature','Example · Find fictional education records published from 2025 onwards.'],
+  ['Planner','Example · Estimate the hours left in the experiment phase of a project.']
+];
+const bundles=null;
+const urls={};
+function project(b){
+  setPressed('[data-case]',b);
+  const [label,question]=starters[+b.dataset.case];
+  $('idea').textContent=question;
+
+  const id=label.toLowerCase();
+  const a=$('kit');
+  if(bundles){
+    if(!urls[id])urls[id]=URL.createObjectURL(new Blob([Uint8Array.from(atob(bundles[id]),c=>c.charCodeAt(0))],{type:'application/zip'}));
+    a.href=urls[id];a.download=id+'-cp4-final-template.zip';
+    a.textContent='Save '+label+' starter (.zip)';
+    $('fileTip').textContent='Extract the ZIP. Open START-HERE.md in VS Code.';
+  }else{
+    a.href='starter-lab.html#'+id;a.textContent='Open '+label+' starter';a.target='_blank';a.rel='noopener';
+  }
 }
-byId('direct').onclick = () => trace(true);
-byId('model').onclick = () => trace(false);
-show(0);
-</script>
-</body>
-</html>
+all('[data-case]').forEach(b=>b.onclick=()=>project(b));
+project(all('[data-case]')[0]);
+go(0);
+</script></body></html>

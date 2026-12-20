@@ -8,11 +8,11 @@ An international hands-on bootcamp for doctoral students, researchers, universit
 
 - 6–8 participants; one instructor; individual projects.
 - Three 90-minute live BigBlueButton sessions (Day 1, Day 3, Day 5).
-- Two independent days (Day 2, Day 4): Essential 40 minutes each (35–45 acceptable); Advanced 180 minutes total each including Essential. Day 2: two personal tools from CP2 and a private checkpoint. Day 4: continue the same Day 2 folder, add the third tool and save a private checkpoint; CP3/CP4 are separate recovery references.
+- Day 2 and Day 4 are independent sessions. Allow about 40 minutes each with a prepared environment and extra time for the extended path. Preserve Day 2 work when adapting a CP4 project.
 - Essential: 340–360 minutes; extended opportunity: 630 minutes (10.5 hours). Day 0 browser check: five additional minutes.
 - Final submission within seven calendar days after Day 5.
-- Essential outcome: evidence-based academic tool design and browser experiments. Advanced outcome: a real MCP server with three read-only tools, approved data, tests and documentation.
-- Language-model integration is optional for completion. No paid service is required.
+- Day 3 connects a Python function to a model-selected MCP tool. On Day 4 personalise one project. On Day 5 demonstrate your own server and agent.
+- The participant agent uses local Ollama with llama3.2:3b. No paid service or API key is required.
 
 The sequence is independent of weekdays. Live dates: 18, 21 and 23 December 2026. Time zone, meeting times, links and participant readiness remain pending.
 
@@ -39,9 +39,9 @@ Use **Run checks** in the Local diagnostics panel for a real reference verificat
 
 ### Instructor demonstration
 
-**Day 3 opening.** Start with the question on slide 1. Before the live run, introduce the server, agent and Run Task menu using the [instructor walkthrough](day3/README.md#before-the-first-call). Workshop videos belong on the instructor’s YouTube playlist. Keep video files out of Git. The local `.env` is visible in Explorer and ignored by Git. Close it before screen sharing.
+**Day 3.** [Open the interactive slides](web/day3-live.html) and the [90-minute instructor guide](docs/instructor/rehearsal/day3.md). Start in the local repository, compare CP0 and CP4, read the server, agent and VS Code tasks, then run the demonstration. Six optional A/B/C questions are built into the slides. Keep video files on the YouTube playlist. Close the local .env before screen sharing.
 
-**[Day 3 · VS Code task menu](day3/README.md)**. Open the repository root in VS Code. Under **Terminal → Run Task…**, choose **D3 0 Setup** once, then **D3 1 Server**. Leave it running and choose **D3 2 Agent → Direct / A - B** for a real MCP comparison without a model. Start local Ollama with `llama3.2:3b` installed. Use **D3 4 Tools → Ollama / Live check** for five real model checks and **D3 2 Agent → Ollama / Ask freely** for audience questions. **D3 3 Lab** runs the checkpoints. The guide includes the [live slides](https://romanmykolaichuk.github.io/Marry-Cristmas-Project/day3-live.html), optional Ollama and Groq routes, and the 60-minute demonstration. No separate download of the teaching kit is needed.
+**[VS Code menu](day3/README.md)**. Prepare the repository once. Use Terminal → Run Task… → D3 1 Server, then D3 2 Agent → Ollama / Ask freely. Keep checks and installation off screen. The [CP4 downloads](web/starter-lab.html#projects) have their own separate tasks, agent.py and START-HERE.md.
 
 Open http://127.0.0.1:8000/demo after local launch. See [S8 guide](docs/instructor/s8.md). Actual direct evidence can be captured without any model. Live model traces and rehearsal timing remain pending.
 
@@ -58,7 +58,7 @@ Separate temporary authenticated service on loopback port 8765; see [S11A instru
 [Participant lab](web/vscode-lab.html) · [Instructor S11B guide](docs/instructor/s11b.md). Generate a machine-specific Copilot Global stdio entry with `python -m scripts.vscode_config stdio` in the virtual environment. Remote and loopback HTTP examples contain environment references only. No active configuration or credentials are installed. Actual VS Code host and tunnel acceptance remain pending.
 
 ### Participant Python Starter Lab
-[Starter lab](web/starter-lab.html) · [S11C instructor guide](docs/instructor/s11c.md). Three standalone case projects, each with five deterministic CP0–CP4 recovery archives and SHA-256 checksums. Build with `python -m scripts.package_portal --output _site`. Python 3.12 required; CP0 has no package dependency, CP1–CP4 need initial dependency access; no model service. Essential remains browser-first.
+[Starter lab](web/starter-lab.html) · Build the public portal and the 15 deterministic starter archives with `python -m scripts.package_portal --output _site`. CP0 needs Python only. CP1–CP4 use the pinned MCP SDK. CP4 downloads include a separate agent that uses local Ollama.
 
 ### Participant journey verification
 See [S12 guide](docs/instructor/s12.md). The dedicated workflow checks real browser interaction, downloaded offline files, no-JavaScript fallback, and fresh standalone starter setup. Automated results are not a substitute for human novice timing, real VS Code access, or meeting readiness.
@@ -79,9 +79,9 @@ See [S12 guide](docs/instructor/s12.md). The dedicated workflow checks real brow
 Five English browser decks with separate instructor notes, 33 slides and 75 planned minutes total. Days 2 and 4 are self-guided five-minute introductions within the existing independent missions. Use the [instructor dashboard](docs/instructor/START-HERE.md) or the Day 1–5 cards in the learning portal. All slides work offline; print to PDF from the browser.
 - Day 1: [deck](web/day1-presentation.html) · [speaker notes](docs/instructor/rehearsal/day1-speaker-notes.md)
 - Day 2: [deck](web/day2-presentation.html) · [speaker notes](docs/instructor/rehearsal/day2-speaker-notes.md)
-- Day 3: [deck](web/day3-presentation.html) · [speaker notes](docs/instructor/rehearsal/day3-speaker-notes.md)
+- Day 3 · [live slides](web/day3-live.html) · [printable recap](web/day3-presentation.html) · [speaker notes](docs/instructor/rehearsal/day3-speaker-notes.md)
 - Day 4: [deck](web/day4-presentation.html) · [speaker notes](docs/instructor/rehearsal/day4-speaker-notes.md)
 - Day 5: [deck](web/day5-presentation.html) · [speaker notes](docs/instructor/rehearsal/day5-speaker-notes.md)
 
 ### S16 — Parallel Advanced path (rc.4)
-[Advanced learning path](web/advanced.html) · [Guided Vibe Coding](web/vibe-coding.html) · [Instructor guide](docs/instructor/s16.md). Essential is unchanged. Day 2: two personal tools from CP2; Day 4: continue same folder and add third. All 15 starters contain AGENTS.md and case PROMPTS.md; CP1–CP4 also include real description discovery. Day 3 model comparison and Day 5 repair clinic use verified routes only. 630 minutes includes Essential; no paid AI or remote endpoint required.
+[Advanced learning path](web/advanced.html) · [Guided Vibe Coding](web/vibe-coding.html) · [Instructor guide](docs/instructor/s16.md). Keep Day 2 changes and use the CP4 agent as a reference. Each starter contains AGENTS.md and case prompts.

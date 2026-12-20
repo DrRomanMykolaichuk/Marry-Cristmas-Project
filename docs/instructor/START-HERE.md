@@ -21,7 +21,7 @@ Days 2 and 4: Essential 40 minutes each (35–45 acceptable); Advanced 180 minut
 | Day 0 | [Readiness](s14.md) | [Get Ready](../../web/get-ready.html) |
 | Day 1 | [Runbook](rehearsal/day1.md) · [Speaker notes](rehearsal/day1-speaker-notes.md) | [Opening challenge](../../web/playground.html#challenge) · [Presentation](../../web/day1-presentation.html) |
 | Day 2 | [Independent guide](rehearsal/independent.md) · [Speaker notes](rehearsal/day2-speaker-notes.md) | [Essential 40 min](../../web/missions.html#mission2) · [Advanced 180 min total](../../web/advanced.html#day2) · [Presentation](../../web/day2-presentation.html) |
-| Day 3 | [Runbook](rehearsal/day3.md) · [Speaker notes](rehearsal/day3-speaker-notes.md) | [Tool lab](../../web/playground.html#tool-lab) · [Presentation](../../web/day3-presentation.html) |
+| Day 3 | [Runbook](rehearsal/day3.md) · [Speaker notes](rehearsal/day3-speaker-notes.md) | [11 live slides and questions](../../web/day3-live.html) · [Printable recap](../../web/day3-presentation.html) |
 | Day 4 | [Independent guide](rehearsal/independent.md) · [Speaker notes](rehearsal/day4-speaker-notes.md) | [Essential 40 min](../../web/missions.html#mission4) · [Advanced 180 min total](../../web/advanced.html#day4) · [Presentation](../../web/day4-presentation.html) |
 | Day 5 | [Runbook](rehearsal/day5.md) · [Speaker notes](rehearsal/day5-speaker-notes.md) | [Mission 5](../../web/missions.html#mission5) · [Presentation](../../web/day5-presentation.html) |
 

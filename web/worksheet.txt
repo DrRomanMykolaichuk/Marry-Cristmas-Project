@@ -15,36 +15,29 @@ One limitation:
 One variable from my work:
 Evidence type: simulation / manual calculation / actual real MCP call (choose accurately).
 
-DAY 3 — Select, fail, recover
-Selected question and tool:
-Valid arguments and observed result:
-Invalid input and observed error:
-Valid retry and result:
-Evidence type: simulation / instructor live or recorded demonstration / own real call.
-What the evidence does NOT prove:
+DAY 3 — The local repository in VS Code
+Where are the working copies?
+What is the same in CP0 and CP4?
+Which file registers the comparison tool? Which file starts the server?
+Where does the agent call the tool?
+Which VS Code task starts the agent?
+What result did I see in the demonstration?
+My question for the instructor:
 
-DAY 4–5 — Individual academic tool design
-Case or academic field:
-Professional problem and intended user:
-Public/synthetic data source and fields:
-Tool name and purpose:
-Required input arguments and allowed values:
-Expected output fields and units:
-Valid test — input, independent calculation and expected output:
-Invalid test — input and expected rejection:
-Limitation and safe use:
-Personal adaptation and next step:
-Mark expected results as expected, not observed execution.
+DAY 4–5 — My MCP server and agent
+Choose one starter · Research / Literature / Planner
+Who needs my answer?
+My question in everyday language:
+What data or calculation did I adapt on the server?
+What did I change in the agent?
+Which tool did the model actually choose?
+What did the server return? What does it mean?
+What should a person still check?
 
-ADVANCED ONLY
-Three real tool names and their purpose:
-Source repository/archive and exact version/commit:
-Setup and test commands:
-Actual discovery and valid/invalid/recovery evidence:
-Known limitations:
-Optional model or remote connection evidence (if actually verified):
+DAY 5 — Show your running project in 90 seconds
+0–20 s     Introduce your question and your changes.
+20–65 s    Ask the agent. Show the chosen tool and the result.
+65–90 s    Explain the answer and one limit.
+One suggestion from a colleague:
 
-SUBMISSION
-Submit privately by 30 December 2026; channel and cutoff time to be confirmed.
-Essential: this worksheet or equivalent text. Advanced: worksheet plus implementation.
-Do not include secrets or confidential records. No compulsory presentation.
+Save your work privately. Use synthetic data. Keep secrets out of your screen share.

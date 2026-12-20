@@ -1,55 +1,105 @@
-# Day 3 — Can We Make the Tool Fail?
-21 December 2026 | 90 minutes live | English | Instructor runbook
+# Day 3 · The local MCP project in VS Code
 
-**Outcome:** Participants choose the right tool, distinguish invalid from irrelevant calls, verify a recovery, and outline their own tool.
+90 minutes for researchers and instructors who attended Day 1. Use [11 slides and six questions](../../../web/day3-live.html) alongside Explorer. The [printable recap](../../../web/day3-presentation.html) and [YouTube code tour](https://www.youtube.com/watch?v=oRXNAkgkKmw&list=PLE7TjGu3Sh18&index=37) are for later reference.
 
-**S16 route briefing:** Days 2 and 4: Essential 40 minutes each (35–45 acceptable); Advanced 180 minutes total each, including Essential. Day 2: adapt two personal read-only tools from CP2 and save a private checkpoint (commit or reviewed ZIP). Day 4: continue the same Day 2 folder, add the third tool, test all three and save a private checkpoint. CP3/CP4 are separate recovery references; never overwrite the personal project.
+By the end, participants can locate the calculation and tool registration, trace an agent call, start the example in VS Code and describe what to adapt for Day 4.
 
-**VS Code route.** For the [Research demonstration with the VS Code task menu](../../../day3/README.md), use minutes 00–02 for the question, 02–06 for the [D3.01 video *Behind the Magic*](https://www.youtube.com/watch?v=oRXNAkgkKmw&list=PLE7TjGu3Sh18&index=37) (3 min 49 s) or the [offline walkthrough](../../../day3/README.md#before-the-first-call), and 06–10 for the poll and task menu. Explain the server and agent before running anything. Show the two terminals and compare the three modes at 10–20. Rewind to CP0 and work through CP4 at 20–60. Use minutes 60–75 for the Day 2 debrief and transport discussion, then rejoin the Day 4 briefing at minute 75. The browser route below remains available.
+## Before sharing
 
-**Before sharing**, check the local model and close the visible .env file. Test shared audio in BigBlueButton and keep the walkthrough available. Stop a rehearsal server before starting a fresh one. For the browser route, open the [technical presentation](../../../web/day3-presentation.html), [speaker notes](day3-speaker-notes.md) and relevant tabs; keep a timer and the worksheet handy. Share only the intended window. All numeric answers below are expected checks until observed. Use the [recovery card](../s13.md#recovery-decision-card). Optional technologies never block the Essential route.
+Open the repository root in desktop VS Code. Follow [Prepare privately](../../../day3/README.md#prepare-privately) and close the rehearsal tasks. Keep .env, private files and install logs off screen. Enlarge the editor. Open the files described below in advance. Show the project and slides side by side if readable, or switch between them.
 
-## 00–10 — Debrief the experiment
-- Screen/action: show Day 2 changed, tie and missing cases. Ask for predictions before displaying the checks. Original opening gains 10 and 20; changed A=30 and B=20; tie 20/20; missing B baseline cannot be calculated.
-- Say: “What changed in your answer? Did the calculation fail, or was the input incomplete? Tell us one result you expected and one you actually observed.”
-- Participant action: compare their worksheet with the checks; share one surprise and one limitation. Advanced reports two-tool checkpoint or exact blocker; no compulsory demo.
-- Expected: missing is not zero, correct evidence label, no causal claim.
-- Fallback: discuss the manual examples without requiring screenshots or accounts.
+Use **Question** on slides 1, 3, 5, 6, 7 and 9. Give 15 seconds to choose A, B or C. Each participant can use their own copy. Choices remain local. For shared answers use the meeting chat. Select **Show answer** after the responses, then **Next**. Each question is included in the timing. [Answer key and prompts](day3-speaker-notes.md).
 
-## 10–30 — Technical presentation (8 slides)
-- Screen/action: open [From Python Functions to MCP Servers](../../../web/day3-presentation.html) and follow the [20-minute speaking notes](day3-speaker-notes.md). Show CP0/CP1, tool registration, discovery, execution, rejection and transport conceptually; no live installation.
-- Say: “We know why evidence matters. Today we will see how an ordinary function becomes a discoverable operation, and how to verify its execution.”
-- Participant action: explain function versus MCP wrapper, identify client/server roles, predict a valid and invalid input.
-- Expected: a coherent discovery/call/result explanation; understand that direct calls do not require a model.
-- Fallback: open the offline deck or draw the flow using the notes. Essential requires no programming.
+## 00–08 — 1 · Local repository
 
-## 30–50 — Same question: AI with and without MCP
-- Screen/action: Open /demo. Use identical question: Which group had the larger mean paired learning gain? Give both gains, the difference in points, and evidence. Select the same prechecked provider; Ask without tools then Ask with tools, each an independent request. Inspect model text and actual name, arguments, result/status; compare directly using Compare A and B; download observed evidence JSON. Limit optional model waiting to about 60 seconds before switching.
-- Say: “Does the model have the data? Did it actually request a tool? What evidence supports its answer?”
-- Participant action: Predict the tool and arguments, distinguish baseline from actual tool-backed response, verify the expected reference values.
-- Expected: A 22.0, B 7.8, difference 14.2 points. No model call claimed if no trace. An honest missing-data answer is valid.
-- Fallback: Use only reviewed actual recorded model evidence if available; otherwise actual direct MCP, then reviewed direct recording, then labelled simulation. Mark model NOT CHECKED if not observed. No invented traces.
+**Screen/action:** “Let’s open the project and find the files we’ll use today.”
 
-## 50–65 — Tool selection, failure and recovery
-- Screen/action: Open Playground #tool-lab: choose comparison A/B, try C then A, show valid but irrelevant retrieval. Contrast with actual direct Request group C and Retry group A if available. Optional quick recap: first A post-test 68→73 in disposable copy predicts A=23 and difference=15.2; not a live result unless tested.
-- Say: “A tool can run correctly and answer the wrong question. What should it reject?”
-- Participant action: Essential runs simulated cases; prepared Advanced inspects its own invalid/retry evidence.
-- Expected: Correct selection, error and recovery, clearly labelled evidence; a retrieval is not a comparison.
-- Fallback: Use fallback.html#day3 and paper; no setup detour.
+In Explorer show build/day3 (local working copies), day3 (programs), app (shared code) and .vscode (Run Task entries). The course templates are in starters. **D3 0 Setup** creates the working folders because build is excluded from Git. Stop at these folders. Question 1.
 
-## 65–75 — Same tools, different transport
-- Screen/action: Compare stdio and Streamable HTTP. Only if external-account and VS Code gates passed, show approved S11B connection and actual tool discovery/call; otherwise local direct toolbox. Keep port 8000 private.
-- Say: “The transport changes, not the calculation. A model or a remote endpoint is optional.”
-- Participant action: Identify host, client, server and tool; inspect the actual result where available.
-- Expected: Distinguish direct vs model-backed and local vs remote evidence.
-- Fallback: Keep unverified tunnel closed; use local real call, reviewed recording or simulation; no token shown.
+- **Say:** “Which folders appeared after setup?”
+- **Participant action:** Locate CP0 and CP4 in Explorer.
+- **Expected:** Participants distinguish build/day3 from day3.
+- **Fallback:** Show the folder table on slide 1.
 
-## 75–90 — Prepare the third personal tool
-- Screen/action: Show cases.html, missions.html#mission4, advanced.html#day4 and advanced-checkpoint.txt. Use the current [Day 4 message](../readiness/messages.md#day-4-mission). Explain 40 minutes Essential or 180 minutes total Advanced including Essential. Essential specifies one design; Advanced continues the Day 2 CP2 folder and registers a third operation, preserving the two personal tools. CP3/CP4 are separate recovery references. Save a private checkpoint with actual three-tool checks.
-- Say: “Who needs the tool? What inputs should it reject? How can a colleague verify it?”
-- Participant action: Sketch one contract, expected valid result, invalid input and limitation; Advanced proposes the third tool.
-- Expected: Clear Day 4 deliverable for either track; no compulsory remote connection or paid account.
-- Fallback: Use paper design and the case examples; keep the task narrow enough for Essential 40 minutes.
+## 08–21 — 2–3 · CP0 and CP4
 
-## Exit question
-“What is one input your own tool should reject, and why?”
+**Screen/action:** Open build/day3/CP0/data/research_data.csv and point to the group and two scores in a single row. In CP0/functions.py start at the bottom with compare_groups("A", "B"). Follow the function up to the two mean gains and subtraction. CP0 is ordinary Python.
+
+In Explorer right-click CP0/functions.py → **Select for Compare**. Right-click CP4/functions.py → **Compare with Selected**. The starter functions are identical. The folders have separate CSVs. Open CP4/server.py to find the change. Give the intermediate versions one sentence. CP1 exposes records, CP2 adds the mean gain and CP3 adds comparison. Question 2.
+
+- **Say:** “What changes if the function files are identical?”
+- **Participant action:** Compare the two files and locate the project-specific CSV.
+- **Expected:** The calculation is unchanged. CP4 adds the server wrapper.
+- **Fallback:** Use the selected lines on slides 2 and 3.
+
+## 21–36 — 4–5 · Two server files
+
+**Screen/action:** In build/day3/CP4/server.py point to the tool decorator immediately above compare_groups, its two group names, the description and the call to functions.compare_groups. This exposes the existing calculation.
+
+Open day3/server.py. Find load_cp4, then server = load_cp4(LAB / "CP4"). The launcher loads the object named mcp and keeps the server running on this computer. Show the printed CP4 result in show_request only if asked. Run the launcher once during the demonstration. Question 3.
+
+- **Say:** “Which file registers the tool and which one starts the server?”
+- **Participant action:** Find the decorator and the call to load_cp4.
+- **Expected:** The CP4 file owns the tools. The Day 3 file starts them.
+- **Fallback:** Compare the file paths at the top of slides 4 and 5.
+
+## 36–47 — 6 · Agent
+
+**Screen/action:** Use both tabs on slide 6. In day3/agent.py find QUESTION, model_chat.run_chat and the final Answer. In app/model_chat.py point to list_tools, providers.complete, message.get("tool_calls", []) and client.call_tool(name, args). The model proposes the tool name and arguments. The client checks and sends them. The result goes into the conversation so the model can answer. Question 4.
+
+- **Say:** “Where is the proposed call actually sent?”
+- **Participant action:** Identify the client call in the second tab.
+- **Expected:** The model proposes a name and inputs. The client sends them through call_tool.
+- **Fallback:** Use the second example on slide 6.
+
+## 47–57 — 7 · VS Code commands
+
+**Screen/action:** In .vscode/tasks.json find the label D3 1 Server and its args. They start day3.server. D3 2 Agent starts day3.menu with the selected option. Find the value free for Ollama / Ask freely. In day3/menu.py find AGENT["free"] and agent_args. They lead to day3.agent with Ollama. Point to **Terminal → Run Task…**. Question 5.
+
+- **Say:** “Which part of this entry appears in the menu?”
+- **Participant action:** Match label and args to the menu and Python module.
+- **Expected:** D3 1 Server runs day3.server and D3 2 Agent opens the provider choices.
+- **Fallback:** Use the three tabs on slide 7.
+
+## 57–74 — 8–9 · Live demonstration
+
+**Screen/action:** Use **Terminal → Run Task…** for each selection.
+
+1. **D3 3 Lab → CP0 / Calculate**. Point to 14.2 in the Python output. Close the completed task’s terminal.
+2. **D3 1 Server**. Wait for the CP4 startup message. Leave the terminal open.
+3. **D3 2 Agent → Ollama / Ask freely**. At Research > press Enter. The default question asks for both gains and A minus B. It names no tool.
+4. Point to the selected tool in the agent terminal and its matching call and result in the server terminal. Show the answer. The original data give 22.0 and 7.8, a difference of +14.2 score points. The CP4 server runs the same calculation you saw in CP0.
+5. Open slide 9 and use Question 6 before opening the second example. Ask “What is the mean learning gain for group B in score points?” in the same agent terminal. Look for calculate_learning_gain and 7.8. Type q to finish.
+
+Explain what actually happened. With two gain calls, the server supplied two means and the model supplied the difference. With compare_groups, Python returned the difference. If Ollama is unavailable, **Direct / A - B** in D3 2 Agent uses MCP without a model. Slide 9 contains prepared examples only. Avoid live troubleshooting.
+
+- **Say:** “Let’s see the direct result, then ask the agent the same question.”
+- **Participant action:** Name the tool and compare its result to CP0.
+- **Expected:** The reference difference is +14.2 score points. The B gain is 7.8.
+- **Fallback:** Use slide 9 as a clearly labelled illustration if the programs cannot run.
+
+## 74–82 — 10 · Questions
+
+**Screen/action:** “Which file or command would you like to see again?” Reopen just that file. If nobody asks, give the time back to the demonstration. Use **Terminal → Terminate Task…** for D3 1 Server when finished.
+
+- **Say:** “Which file would you like me to reopen?”
+- **Participant action:** Name a file or ask a question.
+- **Expected:** One concrete point is clarified.
+- **Fallback:** Use the three links on slide 10 to revisit the code.
+
+## 82–90 — 11 · Day 4 assignment
+
+**Screen/action:** “Choose one CP4 starter. Build your own MCP server and agent for a question from your work. Use synthetic data. On Day 5, show us your changes, run the agent and explain the result.”
+
+Choose [Research, Literature or Planner](../../../web/starter-lab.html#projects). Extract one CP4 ZIP to a new folder and keep previous work. The downloaded project has its own agent.py and .vscode/tasks.json. Read START-HERE.md. With Python 3.12 and local Ollama running llama3.2:3b use **1 Prepare project** once. Change the synthetic data or calculation and the tool description in server.py. Adapt ROLE, QUESTION and LIMIT in agent.py. Use **2 Ask my agent**. This agent starts its own server, lets the model select a tool and prints the server’s result directly.
+
+On Day 5 allow about 90 seconds per person for the question, personal changes, selected tool, server result and interpretation. No public upload is required.
+
+- **Say:** “Use one of these three starters for your own server and agent.”
+- **Participant action:** Choose Research, Literature or Planner and identify a personal change.
+- **Expected:** Participants know what to build and show.
+- **Fallback:** Provide the matching ZIP from the self-contained deck if the portal is offline.
+
+### Independent work and the Advanced option
+
+Allow Essential 40 minutes and Advanced 180 minutes total on each independent day, plus setup time. On Day 2, Advanced participants adapt two CP2 tools and save a private checkpoint. On Day 4 they continue in the same Day 2 folder, preserve their changes, add the third tool and save a second private checkpoint. CP3/CP4 are separate recovery references for that route. Copy the matching agent and task definitions into the personal project. For a new project extract one CP4 ZIP into a fresh folder. Both routes lead to a working server and agent for Day 5.
