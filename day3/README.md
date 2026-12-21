@@ -15,6 +15,46 @@ Start in Explorer with build/day3, day3, app and .vscode. Compare the two functi
 
 If the model is unavailable, show the prepared example on slide 9. **Direct / A - B** is a real MCP call made without a model. Always identify which one you used.
 
+## Keyboard shortcuts
+
+Install [day3/keybindings.json](keybindings.json) once in your current VS Code profile. The five shortcuts select the matching task in the repository's [task menu](../.vscode/tasks.json).
+
+| Shortcut (Windows / Ubuntu) | Menu item | Action |
+| --- | --- | --- |
+| **Ctrl+Alt+0** | **D3 0 Setup** | Prepare the environment and the Day 3 lab. |
+| **Ctrl+Alt+1** | **D3 1 Server** | Start the separate CP4 HTTP server. |
+| **Ctrl+Alt+2** | **D3 2 Agent** | Choose an agent mode or **Ollama / Ask freely**. |
+| **Ctrl+Alt+3** | **D3 3 Lab** | Choose a checkpoint and lab action. |
+| **Ctrl+Alt+4** | **D3 4 Tools** | Choose a preparation or diagnostic action. |
+
+### Enable once through VS Code
+
+1. Use **File → Open Folder…** and open the repository root as the only folder in the window.
+2. Open `day3/keybindings.json` in Explorer and copy its contents.
+3. Choose **View → Command Palette…**, then **Preferences: Open Keyboard Shortcuts (JSON)**. This opens the editable user/profile file.
+4. If that file contains only an empty `[]` array, replace it with the copied array. If you already have shortcuts, add only the five objects **inside the existing array**, separated by commas. Keep your other entries; replace earlier copies of these Day 3 entries instead of duplicating them.
+5. Save the user/profile file. The shortcuts are ready to use in this repository window. No terminal command or extension is needed to install them.
+
+VS Code reads keyboard shortcuts from the user/profile file. Keeping this template in the checkout, or placing a copy under `.vscode/keybindings.json`, does not activate it automatically. Repeat the installation when using a different profile or computer unless your keyboard shortcuts are synced.
+
+### Use during the lesson
+
+Prepare once with **Ctrl+Alt+0** and wait for Setup to finish. Start the server with **Ctrl+Alt+1** and wait for its ready message. Press **Ctrl+Alt+2**, choose **Ollama / Ask freely**, then click the agent terminal to type a question. **Ctrl+Alt+3** opens the checkpoint picker; **Ctrl+Alt+4** opens the tools picker. These three pickers remain part of the workflow. Use **Terminal → Terminate Task…** to stop the server; pressing its shortcut again is not a stop command.
+
+The bindings are enabled by `"mcpWorkshop.day3Shortcuts": true` in [the repository settings](../.vscode/settings.json), together with `workspaceFolderCount == 1`. Keep this flag in the repository settings, not User Settings. The shortcuts are inactive in other single-folder projects without this flag and in workspaces with multiple folders. To disable them here, set the flag to `false`; to uninstall them, remove the five objects from your user/profile keyboard shortcuts.
+
+The flag is a project-defined boolean. VS Code may underline it as **Unknown Configuration Setting** because no extension registers it; the documented `config.*` when-clause still reads its value.
+
+### If a shortcut does not respond
+
+- Use the number keys on the top row, with left **Ctrl** and left **Alt**. The numeric keypad and **AltGr** can behave differently.
+- Check that you opened the repository root and saved the entries in the user/profile file. Confirm that the workspace flag is `true`.
+- Open **File → Preferences → Keyboard Shortcuts** (**Ctrl+K**, then **Ctrl+S**). Find the shortcut and use **Show Same Keybindings** to inspect conflicts. You can change its `key` while keeping `command`, `args` and `when`.
+- If the operating system intercepts a combination, choose an unused combination in VS Code. **Developer: Toggle Keyboard Shortcuts Troubleshooting** in the Command Palette shows which key and command VS Code receives.
+- **Terminal → Run Task…** remains available for every action.
+
+References: [bind keys to tasks](https://code.visualstudio.com/docs/debugtest/tasks#_binding-keyboard-shortcuts-to-tasks), [edit user keybindings](https://code.visualstudio.com/docs/configure/keybindings#_advanced-customization), and [configuration contexts](https://code.visualstudio.com/api/references/when-clause-contexts#available-context-keys).
+
 ## Day 5 project
 
 Use one [CP4 download](../web/starter-lab.html#projects). It includes an editable agent for Research, Literature or Planner. The zip uses its own VS Code tasks. **1 Prepare project** prepares the environment. **2 Ask my agent** starts the local server automatically and asks Ollama to choose one tool. The student adapts both programs and demonstrates the result on Day 5.
