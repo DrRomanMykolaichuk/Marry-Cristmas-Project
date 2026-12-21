@@ -41,7 +41,7 @@ Use **Run checks** in the Local diagnostics panel for a real reference verificat
 
 **Day 3.** [Open the interactive slides](web/day3-live.html) and the [90-minute instructor guide](docs/instructor/rehearsal/day3.md). Start in the local repository, compare CP0 and CP4, read the server, agent and VS Code tasks, then run the demonstration. Six optional A/B/C questions are built into the slides. Keep video files on the YouTube playlist. Close the local .env before screen sharing.
 
-**[VS Code menu](day3/README.md)**. Prepare the repository once. Use Terminal → Run Task… → D3 1 Server, then D3 2 Agent → Ollama / Ask freely. Keep checks and installation off screen. The [CP4 downloads](web/starter-lab.html#projects) have their own separate tasks, agent.py and START-HERE.md.
+**[VS Code menu](day3/README.md)**. Enable the five [Day 3 keyboard shortcuts](day3/README.md#keyboard-shortcuts) (**Ctrl+Alt+0** through **Ctrl+Alt+4**) once in your VS Code profile. Prepare the repository once. Use Terminal → Run Task… → D3 1 Server, then D3 2 Agent → Ollama / Ask freely. Keep checks and installation off screen. The [CP4 downloads](web/starter-lab.html#projects) have their own separate tasks, agent.py and START-HERE.md.
 
 Open http://127.0.0.1:8000/demo after local launch. See [S8 guide](docs/instructor/s8.md). Actual direct evidence can be captured without any model. Live model traces and rehearsal timing remain pending.
 

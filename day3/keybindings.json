@@ -1,0 +1,32 @@
+[
+  {
+    "key": "ctrl+alt+0",
+    "command": "workbench.action.tasks.runTask",
+    "args": "D3 0 Setup",
+    "when": "workspaceFolderCount == 1 && config.mcpWorkshop.day3Shortcuts"
+  },
+  {
+    "key": "ctrl+alt+1",
+    "command": "workbench.action.tasks.runTask",
+    "args": "D3 1 Server",
+    "when": "workspaceFolderCount == 1 && config.mcpWorkshop.day3Shortcuts"
+  },
+  {
+    "key": "ctrl+alt+2",
+    "command": "workbench.action.tasks.runTask",
+    "args": "D3 2 Agent",
+    "when": "workspaceFolderCount == 1 && config.mcpWorkshop.day3Shortcuts"
+  },
+  {
+    "key": "ctrl+alt+3",
+    "command": "workbench.action.tasks.runTask",
+    "args": "D3 3 Lab",
+    "when": "workspaceFolderCount == 1 && config.mcpWorkshop.day3Shortcuts"
+  },
+  {
+    "key": "ctrl+alt+4",
+    "command": "workbench.action.tasks.runTask",
+    "args": "D3 4 Tools",
+    "when": "workspaceFolderCount == 1 && config.mcpWorkshop.day3Shortcuts"
+  }
+]

@@ -1,4 +1,5 @@
 {
+  "mcpWorkshop.day3Shortcuts": true,
   "files.exclude": {
     ".env": false,
     "private": true,
