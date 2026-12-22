@@ -43,9 +43,13 @@
 - Fallback: Provide the worksheet for follow-up.
 
 ## 87–90 — Christmas finale
+- Screen/action: Open [Christmas finale](../../../web/day5-closing.html), select **Fullscreen** and use the right arrow to advance. Keep the greeting on screen as people leave.
+- Say: “Which scores would you ask the agent to look up before you accept its answer?”
+- Participant action: Identify the missing scores, then write down one use for an MCP tool and a way to check its result.
+- Expected: Participants ask for the starting scores and can describe an independent check for their own example.
+- Fallback: If the slides are unavailable, read the final scores aloud. Pause for a prediction before giving the starting scores. Participants can write their January note on paper.
 
-Open [Christmas finale](../../../web/day5-closing.html) after the private submission reminder.
-Select **Fullscreen** and advance with the right arrow. Keep the greeting on screen as people leave.
+### Speaking cues
 
 1. **0:00–0:15.** “We began with a question about trust. After seeing your projects, I’d like to ask it once more.”
 2. **0:15–0:45.** “Imagine your agent gives you this answer. What would you ask it to look up?” Pause for a few seconds. Invite a word in chat or a private prediction. If the room is quiet, ask, “What if one group started much lower?”
